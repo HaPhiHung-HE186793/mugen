@@ -93,4 +93,34 @@ chars/HitK/*
 !chars/HitK/Supers.cns
 !chars/HitK/Misc.cns
 !chars/HitK/TP.cns
+!chars/Goku OP/
+chars/Goku OP/*
+!chars/Goku OP/Goku OP.def
+!chars/Goku OP/Goku.cmd
+!chars/Goku OP/Goku.cns
+!chars/Goku OP/common1.cns
+!chars/Goku OP/IA.cns
+!chars/Goku OP/Specials.cns
+!chars/Goku OP/Supers.cns
+!chars/Goku OP/SS.cns
+!chars/Goku OP/SS2.cns
+!chars/Goku OP/SS3.cns
+!chars/Goku OP/SSG.cns
+!chars/Goku OP/SSGSS.cns
+!chars/Goku OP/MG.cns
+!chars/Goku OP 2/
+chars/Goku OP 2/*
+!chars/Goku OP 2/Goku OP.def
+!chars/Goku OP 2/Goku.cmd
+!chars/Goku OP 2/Goku.cns
+!chars/Goku OP 2/common1.cns
+!chars/Goku OP 2/IA.cns
+!chars/Goku OP 2/Specials.cns
+!chars/Goku OP 2/Supers.cns
+!chars/Goku OP 2/SS.cns
+!chars/Goku OP 2/SS2.cns
+!chars/Goku OP 2/SS3.cns
+!chars/Goku OP 2/SSG.cns
+!chars/Goku OP 2/SSGSS.cns
+!chars/Goku OP 2/MG.cns
 font/
