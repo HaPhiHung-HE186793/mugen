@@ -1,0 +1,1476 @@
+[Info]
+name = "Mugen World Extend"           ;Name of motif
+author = "BloodBathAnime"       
+versiondate = 07,04,2024  ;Version date of motif (MM-DD-YYYY) (new in MUGEN 1.0)
+mugenversion = 1.1        ;Version of M.U.G.E.N motif is compatible with (new in MUGEN 1.0)
+localcoord = 1280,720  ;768     ;Local coordinate space width and height (new in MUGEN 1.0) 1280,720 
+
+[Files]
+spr = system.sff          ;Filename of sprite data
+snd = system.snd          ;Filename of sound data
+logo.storyboard =         ;Logo storyboard definition (optional)
+intro.storyboard =        ;Intro storyboard definition (optional)
+select = select.def       ;Character and stage selection list
+fight = Shiva_CVS3LB/fight.def         ;Fight definition filename
+;----------------------------------
+;System fonts
+font1 = font/Coalition.def
+font2 = font/Coalition.def
+font3 = font/Name.def
+font4 = arcade.def
+font5 = mssansserif-tt36.def
+font6 = infofont.def
+font7 = Stage.def
+font8 = font.fnt
+;----------------------------------------------------
+[Music]
+title.bgm = Menu.mp3 
+title.bgm.volume = 100    ;volume scaling factor in percent. 100 is default
+title.bgm.loop = 1        ;Set to 0 to prevent looping
+title.bgm.loopstart = 
+title.bgm.loopend = 
+;------------------------------------------
+  ;Music to play at char select screen.
+select.bgm = Select.mp3
+select.bgm.volume = 
+select.bgm.loop = 1
+select.bgm.loopstart =
+select.bgm.loopend = 
+;-----------------------------------------------  
+ ;Music to play at versus screen.
+vs.bgm = Versus.mp3
+vs.bgm.volume = 
+vs.bgm.loop = 0
+vs.bgm.loopstart =
+vs.bgm.loopend = 
+  ;Music to play at victory screen.
+victory.bgm = 
+victory.bgm.volume =
+victory.bgm.loop = 0
+victory.bgm.loopstart =
+victory.bgm.loopend = 
+
+;----------------------------
+[Infobox] ;(new in MUGEN 1.0)
+title.offset = 640,38             ;Ikemen feature
+title.font = 6,0,1                ;Ikemen feature
+title.scale = 1.5, 1.5           ;Ikemen feature
+title.text =                      ;Ikemen feature
+text.offset = 189, 393            ;Ikemen feature
+text.font = 6,0,1
+text.scale = 1.5, 1.5             ;Ikemen feature
+;overlay.window = 0, 0, 1280, 720  ;Ikemen feature
+overlay.col = 0, 0, 0             ;Ikemen feature
+overlay.alpha = 0, 128            ;Ikemen feature
+
+;----------------------------
+[Infobox Text]
+Welcome to Ikemen Dark Theme 2023 Version!
+
+* This is a Free & Public Build Not Made for Profitable Redistribution.
+* This Engnine May Contain bugs and Things Not Perfected.
+* Your help and cooperation are appreciated!
+* Ikemen GO engine repositories: https://github.com/ikemen-engine
+* Original repo source code: https://osdn.net/users/supersuehiro/
+
+
+* Orginal Screenpack By EstebanG18 & Editied by BloodBathAnime
+
+;-------------------------------------------------------------------
+;Title screen definition
+[Title Info]
+fadein.time = 20
+fadeout.time = 0
+menu.pos = 8,220
+menu.item.font = 1,0,1
+menu.item.active.font = 2,0,1
+menu.item.spacing = 0, 45
+; Names for each of the items in the menu. Names must be in quotes.
+; Use "" to disable an item. If all are disabled, goes straight to demo mode
+; (hold Esc to quit demos).
+; Submenu: Arcade
+menu.itemname.menuarcade = "ARCADE"                          ;Ikemen feature
+menu.itemname.menuarcade.arcade = "SINGLE MODE"
+menu.itemname.menuarcade.teamarcade = "TEAM ARCADE"
+menu.itemname.menuarcade.teamcoop = "TEAM CO-OP"
+menu.itemname.menuarcade.back = "BACK"                       ;Ikemen feature
+
+; Submenu: Versus
+menu.itemname.menuversus = "VS MODE"
+menu.itemname.menuversus.versus = "1P VS 2P"
+menu.itemname.menuversus.teamversus = "TEAM VERSUS"
+menu.itemname.menuversus.versuscoop = "VERSUS CO-OP"         ;Ikemen feature
+menu.itemname.menuversus.freebattle = "QUICK MATCH"          ;Ikemen feature
+menu.itemname.menuversus.back = "BACK"                       ;Ikemen feature
+
+; Submenu: Story Mode
+menu.itemname.storymode = "STORY MODE"                       ;Ikemen feature
+; story arcs menu items are automatically added before storymode.back
+menu.itemname.storymode.back = "BACK"                        ;Ikemen feature
+
+; Submenu: Network
+menu.itemname.menunetwork = "NETWORK"                        ;Ikemen feature
+menu.itemname.menunetwork.serverhost = "HOST GAME"           ;Ikemen feature
+menu.itemname.menunetwork.serverjoin = "JOIN GAME"           ;Ikemen feature
+menu.itemname.menunetwork.back = "BACK"                      ;Ikemen feature
+
+; known IP addresses show up before serverjoin.back item
+menu.itemname.menunetwork.serverjoin.joinadd = "NEW ADDRESS" ;Ikemen feature
+menu.itemname.menunetwork.serverjoin.back = "BACK"           ;Ikemen feature
+
+; This group is hidden and should not be moved to other menus.
+; It's opened automatically, after synchronization with online player.
+menu.itemname.server.netplayversus = "VERSUS 2P"             ;Ikemen feature
+menu.itemname.server.netplayteamcoop = "ARCADE CO-OP"        ;Ikemen feature
+menu.itemname.server.netplaysurvivalcoop = "SURVIVAL CO-OP"  ;Ikemen feature
+menu.itemname.server.back = "EXIT"                           ;Ikemen feature
+
+; Submenu: Practice
+menu.itemname.menupractice = "PRACTICE"                      ;Ikemen feature
+menu.itemname.menupractice.training = "TRAINING"             ;Ikemen feature
+;menu.itemname.menupractice.trials = "TRIALS"                 ;Ikemen feature (not implemented yet)
+menu.itemname.menupractice.back = "BACK"                     ;Ikemen feature
+
+; Submenu: Mission
+menu.itemname.menumission = "MISSION"                        ;Ikemen feature
+menu.itemname.menumission.timeattack = "TIME ATTACK"         ;Ikemen feature
+menu.itemname.menumission.survival = "SURVIVAL"
+menu.itemname.menumission.survivalcoop = "SURVIVAL CO-OP"
+menu.itemname.menumission.bossrush = "BOSS RUSH"             ;Ikemen feature
+menu.itemname.menumission.vs100kumite = "VS 100 KUMITE"      ;Ikemen feature
+menu.itemname.menumission.timechallenge = "TIME CHALLENGE"   ;Ikemen feature
+menu.itemname.menumission.scorechallenge = "SCORE CHALLENGE" ;Ikemen feature
+menu.itemname.menumission.bonusgames = "BONUS GAMES"         ;Ikemen feature
+menu.itemname.menumission.back = "BACK"                      ;Ikemen feature
+
+; Submenu: Mission => Bonus Games
+; bonus characters menu items are automatically added before bonusgames.back
+menu.itemname.menumission.bonusgames.back = "BACK"           ;Ikemen feature
+
+; Submenu: Watch Mode
+menu.itemname.menuwatch = "WATCH MODE"                       ;Ikemen feature
+menu.itemname.menuwatch.watch = "CPU MATCH"
+menu.itemname.menuwatch.randomtest = "RANDOMTEST"            ;Ikemen feature
+menu.itemname.menuwatch.replay = "REPLAY"                    ;Ikemen feature
+menu.itemname.menuwatch.back = "BACK"                        ;Ikemen feature
+
+; Options
+menu.itemname.options = "OPTIONS"
+
+; Exit Game
+menu.itemname.exit = "EXIT"
+
+menu.window.margins.y = 45, 360
+menu.window.visibleitems = 1
+menu.boxcursor.visible = 1    ;Set to 0 to disable default cursor display
+menu.boxcursor.coords = -298,-35,298,6
+; These are the sounds for cursor movement
+cursor.move.snd = 100,0
+cursor.done.snd = 100,1
+cancel.snd = 100,2
+;----------------------------------------------------------------
+;Title background definition
+[TitleBGdef]
+bgclearcolor = 0,0,0
+
+[TitleBG Background Top]
+type  = normal
+spriteno = 1, 0
+layerno = 0
+start = 0,0
+mask = 1
+
+[TitleBG 1]
+type  = normal
+spriteno = 1, 3
+layerno = 1
+start = 0,0
+tile = 0, 1
+mask = 1
+
+[TitleBG 3]
+type  = normal
+spriteno = 1, 1
+layerno = 0
+mask = 1
+
+[TitleBG 2]
+type  = normal
+spriteno = 1, 2
+layerno = 0
+start = 0,0
+mask = 1
+
+[TitleBG 4] ; 1.1
+type  = normal
+spriteno = 1, 4
+layerno = 1
+start = -375, 20
+mask = 1
+
+
+[TitleBG Background Top2]
+type  = normal
+spriteno = 1, 6
+layerno = 0
+start = 0,0
+mask = 1
+
+[TitleBG Background Top2]
+type  = normal
+spriteno = 1, 7
+layerno = 1
+mask = 1
+start = 0, 1
+
+
+[TitleBG 7] ;Characters
+type  = anim
+actionno = 10
+layerno = 1
+mask = 1
+
+
+[TitleBG 5] ; 1.1
+type  = normal
+spriteno = 1, 5
+start = 422, 0
+mask = 1
+tile = 1, 0
+velocity = 0.9, 0
+
+
+
+[TitleBG Globe ]
+type = Anim
+layerno = 1
+start = -9, 3
+mask = 1
+actionno = 2
+
+
+[TitleBG Controls ] ; 1.1
+type  = normal
+spriteno = 0,2
+layerno = 0
+start = -533, 705
+mask = 1
+
+[TitleBG InfoBox]
+type = normal
+spriteno = 1,7
+mask = 1
+;layerno
+;trans
+;-------------------------------
+;-------------------------------------------------------------------------------
+;Character select definition
+[Select Info]
+fadein.time = 50
+fadeout.time = 10
+rows = 12
+columns = 50
+wrapping = 1              ;1 to let cursor wrap around
+pos = 13,370             ;Position to draw to
+showemptyboxes = 0        ;1 to show empty boxes
+moveoveremptyboxes = 0    ;1 to allow cursor to move over empty boxes
+cell.size = 25,28      ;x,y size of each cell (in pixels)
+cell.spacing = 00.0000000000000000000000000000001       ;Space between each cell
+cell.bg.spr = 141,0       ;Note: Don't use animation for cells
+cell.bg.scale = .70,.70
+cell.random.spr = 140,2   ;Icon for random select (don't use animation)
+cell.random.scale = .70,.70
+cell.random.offset = 4,3.5
+cell.random.switchtime = 4;Time to wait before changing to another random portrait
+;---------------------------------
+p1.cursor.startcell = 0,9
+p1.cursor.scale = .30,.30
+p1.cursor.active.anim = 130
+p1.cursor.done.spr = 161,0
+;----------------------------------------
+p1.cursor.move.snd = 200,0
+p1.cursor.done.snd = 200,1
+p1.random.move.snd = 200,0
+p1.cancel.snd = 100,2
+;=====================
+p2.cursor.startcell = 0,28
+p2.cursor.active.anim = 131
+p2.cursor.done.spr = 171,0
+p2.cursor.blink = 1       ;1 to blink p2's cursor if overlapping p1's
+;--------------------------------------
+p2.cursor.move.snd = 200,0
+p2.cursor.done.snd = 200,1
+p2.random.move.snd = 200,0
+p2.cancel.snd = 100,2
+;-----------------------------------
+random.move.snd.cancel = 0 ;1 to have random move sound cancel itself when played repeatedly
+stage.move.snd = 200,0
+stage.done.snd = 200,1
+cancel.snd = 100,2
+;--------------------------------
+portrait.spr = 9000,0     ;Do not change from 9000,0
+portrait.offset = 4,3.5
+portrait.scale = .19,.19
+title.offset = 640,38     ;Position of title (Arcade Mode, etc)
+title.font = -1        ;Font of title (-1 for none)
+;----------------------------------------
+;Big portraits
+p1.face2.anim = 99999
+p1.face2.done.anim = 99999
+p1.face2.offset = 350,364      
+p1.face2.scale = .5,.5
+p1.face2.facing = 1
+;p1.face2.window = 0,0, 640,420;739,959
+
+p1.face.num = 4
+;Player 1's Main Character
+p1.member1.face.anim = 0 
+p1.member1.face.offset = 445,304
+p1.member1.face.scale = .75,.75
+
+;Player 1's 2nd Partner
+p1.member2.face.anim = 0
+p1.member2.face.offset = 120,304   
+p1.member2.face.scale = .75,.75
+
+p2.face2.anim = 99999
+p2.face2.offset = 927,364
+p2.face2.scale = .75,.75
+p2.face2.facing = -1
+;p2.face2.window = 640,0, 1280,420;540,0, 1279,959
+p2.face.num = 2 
+
+;Player 2's Main Character
+p2.member1.face.anim = 0
+p2.member1.face.offset = 890,304
+p2.member1.face.scale = .75,.75
+p2.member1.face.facing = -1
+
+;Player 2's 2nd Partner
+p2.member2.face.anim = 0
+p2.member2.face.offset = 1170,304
+p2.member2.face.scale = .75,.75
+p2.member2.face.facing = -1
+
+;------------------------------------------------
+;Names
+p1.name.offset = 357,350   ;Position to put name
+p1.name.font = 3,3,1, 255,209,2    ;Set to -1 for no display
+p1.name.spacing = 2000,2000   ;Space between each name for players on the same team
+p2.name.offset = 724,350
+p2.name.font = 3,3,1, 255,209,2
+p2.name.spacing = 2000,2000
+;--------------------------------
+;Stage select
+stage.pos = -1,726
+stage.active.font = 7,0,0
+stage.active2.font = 7,0  
+stage.done.font = 7,0
+;----------------------------------
+;PLAYER ONE
+;-----------------------------------
+;Team menu
+teammenu.move.wrapping = 1
+p1.teammenu.pos = 40, 130
+;p1.teammenu.bg.spr = 161,1
+p1.teammenu.selftitle.font = 8,1, 1
+p1.teammenu.selftitle.text = "TEAM MODE"
+p1.teammenu.enemytitle.font = 8,1, 1
+p1.teammenu.enemytitle.text = "ENEMY TEAM"
+p1.teammenu.move.snd = 200,0
+p1.teammenu.value.snd = 200,0
+p1.teammenu.done.snd = 200,1
+p1.teammenu.item.offset = 0,60
+p1.teammenu.item.spacing = 0,30
+p1.teammenu.item.font = 8,0, 1
+p1.teammenu.item.active.font = 8,1, 1
+p1.teammenu.item.active2.font = 8,1, 1, 224,224,240 ;Second font color for blinking
+p1.teammenu.item.cursor.offset = -30, 0
+p1.teammenu.item.cursor.anim = 180
+p1.teammenu.value.icon.offset = 110,1
+p1.teammenu.value.icon.spr = 181,0
+p1.teammenu.value.empty.icon.offset = 110,1
+p1.teammenu.value.empty.icon.spr = 182,0
+p1.teammenu.value.spacing = 40,0
+;------------------------------------------------------
+;PLAYER TWO
+;-----------------------------------------------------
+;p2 team
+p2.teammenu.pos = 1200, 130
+;p2.teammenu.bg.spr =
+p2.teammenu.selftitle.font = 8,3, -1
+p2.teammenu.selftitle.text = "TEAM MODE"
+p2.teammenu.enemytitle.font = 8,3, -1
+p2.teammenu.enemytitle.text = "ENEMY TEAM"
+p2.teammenu.move.snd = 200,0
+p2.teammenu.value.snd = 200,0
+p2.teammenu.done.snd = 200,1
+p2.teammenu.item.offset = 0,60
+p2.teammenu.item.spacing = 0,30
+p2.teammenu.item.font = 8,3, -1
+p2.teammenu.item.active.font = 8,3, -1
+p2.teammenu.item.active2.font = 8,3, -1, 224,224,240 ;Second font color for blinking
+p2.teammenu.item.cursor.offset = 30, 0
+p2.teammenu.item.cursor.anim = 190
+p2.teammenu.value.icon.offset = -110,1
+p2.teammenu.value.icon.spr = 191,0
+p2.teammenu.value.empty.icon.offset = -110,1
+p2.teammenu.value.empty.icon.spr = 192,0
+p2.teammenu.value.spacing = -40,0
+
+teammenu.itemname.single = Single ;Ikemen feature
+teammenu.itemname.simul = Simul   ;Ikemen feature
+teammenu.itemname.turns = Turns   ;Ikemen feature
+teammenu.itemname.tag = "Tag" ; Tag
+;--------------------------------------------
+; Debug screen element (can be used for testing fonts)
+;sysexplod0.text =
+;sysexplod0.font =
+
+[Begin Action 1] ;Background
+1,1, 0,0, 3
+
+[Begin Action 2] ;Spinning Globe
+1,45, 0,0, 6
+4,44,0,0, 6
+4,43,0,0, 6
+4,42,0,0, 6
+4,41,0,0, 6
+4,40,0,0, 6
+4,39,0,0, 6
+4,38,0,0, 6
+4,37,0,0, 6
+4,36,0,0, 6
+4,35,0,0, 6
+4,34,0,0, 6
+4,33,0,0, 6
+4,32,0,0, 6
+4,31,0,0, 6
+4,30,0,0, 6
+4,29,0,0, 6
+4,28,0,0, 6
+4,27,0,0, 6
+4,26,0,0, 6
+4,25,0,0, 6
+4,24,0,0, 6
+4,23,0,0, 6
+4,22,0,0, 6
+4,21,0,0, 6
+4,20,0,0, 6
+4,19,0,0, 6
+4,18,0,0, 6
+4,17,0,0, 6
+4,16,0,0, 6
+4,15,0,0, 6
+4,14,0,0, 6
+4,13,0,0, 6
+4,12,0,0, 6
+4,11,0,0, 6
+4,10,0,0, 6
+4,9,0,0, 6
+4,8,0,0, 6
+4,7,0,0, 6
+4,6,0,0, 6
+4,5,0,0, 6
+4,4,0,0, 6
+4,3,0,0, 6
+4,2,0,0, 6
+4,1,0,0, 6
+
+[Begin Action 4] ;Spinning Globe
+8,45,0,0, 6
+8,44,0,0, 6
+8,43,0,0, 6
+8,42,0,0, 6
+8,41,0,0, 6
+8,40,0,0, 6
+8,39,0,0, 6
+8,38,0,0, 6
+8,37,0,0, 6
+8,36,0,0, 6
+8,35,0,0, 6
+8,34,0,0, 6
+8,33,0,0, 6
+8,32,0,0, 6
+8,31,0,0, 6
+8,30,0,0, 6
+8,29,0,0, 6
+8,28,0,0, 6
+8,27,0,0, 6
+8,26,0,0, 6
+8,25,0,0, 6
+8,24,0,0, 6
+8,23,0,0, 6
+8,22,0,0, 6
+8,21,0,0, 6
+8,20,0,0, 6
+8,19,0,0, 6
+8,18,0,0, 6
+8,17,0,0, 6
+8,16,0,0, 6
+8,15,0,0, 6
+8,14,0,0, 6
+8,13,0,0, 6
+8,12,0,0, 6
+8,11,0,0, 6
+8,10,0,0, 6
+8,9,0,0, 6
+8,8,0,0, 6
+8,7,0,0, 6
+8,6,0,0, 6
+8,5,0,0, 6
+8,4,0,0, 6
+8,3,0,0, 6
+8,2,0,0, 6
+8,1,0,0, 6
+
+[Begin Action 10]
+10,9,0,0,  320 ;Kung Fu Man
+10,10,0,0, 5
+10,11,0,0, 5
+10,12,0,0, 5
+10,0,0,0,  90
+;
+10,16,0,0, 5 ;Ryu
+10,15,0,0, 5
+10,14,0,0, 5
+10,13,0,0, 320
+10,14,0,0, 5
+10,15,0,0, 5
+10,16,0,0, 5
+10,0,0,0,  90
+;
+10,32,0,0, 5 ;Athena
+10,31,0,0, 5
+10,30,0,0, 5
+10,29,0,0, 320
+10,30,0,0, 5
+10,31,0,0, 5
+10,32,0,0, 5
+10,0,0,0, 90
+;
+10,28,0,0, 5 ;Morrigan
+10,27,0,0, 5
+10,26,0,0, 5
+10,25,0,0, 320
+10,26,0,0, 5
+10,27,0,0, 5
+10,28,0,0, 5
+10,0,0,0,  90
+;
+10,20,0,0, 5 ;Kyo
+10,19,0,0, 5
+10,18,0,0, 5
+10,17,0,0, 320
+10,18,0,0, 5
+10,19,0,0, 5
+10,20,0,0, 5
+10,0,0,0,  90
+;
+10,64,0,0, 5 ;Alex
+10,63,0,0, 5
+10,62,0,0, 5
+10,61,0,0, 320
+10,62,0,0, 5
+10,63,0,0, 5
+10,64,0,0, 5
+10,0,0,0,  90
+;
+10,40,0,0, 5 ;Psylocke
+10,39,0,0, 5
+10,38,0,0, 5
+10,37,0,0, 320
+10,38,0,0, 5
+10,39,0,0, 5
+10,40,0,0, 5
+10,0,0,0,  90
+;
+10,72,0,0, 5 ;Jotaro
+10,71,0,0, 5
+10,70,0,0, 5
+10,69,0,0, 320
+10,70,0,0, 5
+10,71,0,0, 5
+10,72,0,0, 5
+10,0,0,0,  90
+;
+10,96,0,0, 5 ;Dhalsim
+10,95,0,0, 5
+10,94,0,0, 5
+10,93,0,0, 320
+10,94,0,0, 5
+10,95,0,0, 5
+10,96,0,0, 5
+10,0,0,0,  90
+;
+10,36,0,0, 5 ;Chun-li
+10,35,0,0, 5
+10,34,0,0, 5
+10,33,0,0, 320
+10,34,0,0, 5
+10,35,0,0, 5
+10,36,0,0, 5
+10,0,0,0,  90
+;
+10,44,0,0, 5 ;Terry
+10,43,0,0, 5
+10,42,0,0, 5
+10,41,0,0, 320
+10,42,0,0, 5
+10,43,0,0, 5
+10,44,0,0, 5
+10,0,0,0,  90
+;
+10,24,0,0, 5 ;Jin
+10,23,0,0, 5
+10,22,0,0, 5
+10,21,0,0, 320
+10,22,0,0, 5
+10,23,0,0, 5
+10,24,0,0, 5
+10,0,0,0,  90
+;
+10,52,0,0, 5 ;Cody
+10,51,0,0, 5
+10,50,0,0, 5
+10,49,0,0, 320
+10,50,0,0, 5
+10,51,0,0, 5
+10,52,0,0, 5
+10,0,0,0,  90
+;
+10,48,0,0, 5 ;Kenshiro
+10,47,0,0, 5
+10,46,0,0, 5
+10,45,0,0, 320
+10,46,0,0, 5
+10,47,0,0, 5
+10,48,0,0, 5
+10,0,0,0,  90
+;
+10,104,0,0,5 ;Elena
+10,103,0,0,5
+10,102,0,0,5
+10,101,0,0,320
+10,102,0,0,5
+10,103,0,0,5
+10,104,0,0,5
+10,0,0,0,  90
+;
+10,120,0,0, 5 ;Rock
+10,119,0,0, 5
+10,118,0,0, 5
+10,117,0,0, 320
+10,118,0,0, 5
+10,119,0,0, 5
+10,120,0,0, 5
+10,0,0,0,   90
+;
+10,56,0,0, 5 ;Heihachi
+10,55,0,0, 5
+10,54,0,0, 5
+10,53,0,0, 320
+10,54,0,0, 5
+10,55,0,0, 5
+10,56,0,0, 5
+10,0,0,0,  90
+;
+10,80,0,0, 5 ;Juri
+10,79,0,0, 5
+10,78,0,0, 5
+10,77,0,0, 320
+10,78,0,0, 5
+10,79,0,0, 5
+10,80,0,0, 5
+10,0,0,0,  90
+;
+10,68,0,0, 5 ;King
+10,67,0,0, 5
+10,66,0,0, 5
+10,65,0,0, 320
+10,66,0,0, 5
+10,67,0,0, 5
+10,68,0,0, 5
+10,0,0,0,  90
+;
+10,76,0,0, 5 ;Donovan
+10,75,0,0, 5
+10,74,0,0, 5
+10,73,0,0, 320
+10,74,0,0, 5
+10,75,0,0, 5
+10,76,0,0, 5
+10,0,0,0,  90
+;
+10,4,0,0, 5 ;Eagle
+10,3,0,0, 5
+10,2,0,0, 5
+10,1,0,0, 320
+10,2,0,0, 5
+10,3,0,0, 5
+10,4,0,0, 5
+10,0,0,0, 90
+;
+10,108,0,0,5 ;Yuri
+10,107,0,0,5
+10,106,0,0,5
+10,105,0,0,320
+10,106,0,0,5
+10,107,0,0,5
+10,108,0,0,5
+10,0,0,0,  90
+;
+10,112,0,0,5 ;Jin S
+10,111,0,0,5
+10,110,0,0,5
+10,109,0,0,320
+10,110,0,0,5
+10,111,0,0,5
+10,112,0,0,5
+10,0,0,0,  90
+;
+10,84,0,0, 5 ;Haggar
+10,83,0,0, 5
+10,82,0,0, 5
+10,81,0,0, 320
+10,82,0,0, 5
+10,83,0,0, 5
+10,84,0,0, 5
+10,0,0,0,  90
+;
+10,8,0,0, 5 ;Sagat
+10,7,0,0, 5
+10,6,0,0, 5
+10,5,0,0, 320
+10,6,0,0, 5
+10,7,0,0, 5
+10,8,0,0, 5
+10,0,0,0, 90
+;
+10,116,0,0,5 ;Mai
+10,115,0,0,5
+10,114,0,0,5
+10,113,0,0,320
+10,114,0,0,5
+10,115,0,0,5
+10,116,0,0,5
+10,0,0,0,  90
+;
+;
+10,100,0,0,5 ;Balrog
+10,99,0,0, 5
+10,98,0,0, 5
+10,97,0,0, 320
+10,98,0,0, 5
+10,99,0,0, 5
+10,100,0,0,5
+10,0,0,0,  90
+;
+10,88,0,0, 5 ;Blanka
+10,87,0,0, 5
+10,86,0,0, 5
+10,85,0,0, 320
+10,86,0,0, 5
+10,87,0,0, 5
+10,88,0,0, 5
+10,0,0,0,  90
+;
+10,124,0,0, 5;Rugal
+10,123,0,0, 5
+10,122,0,0, 5
+10,121,0,0, 320
+10,122,0,0, 5
+10,123,0,0, 5
+10,124,0,0, 5
+10,0,0,0,   90
+;
+10,60,0,0, 5 ;Maki
+10,59,0,0, 5
+10,58,0,0, 5
+10,57,0,0, 320
+10,58,0,0, 5
+10,59,0,0, 5
+10,60,0,0, 5
+10,0,0,0,  90
+;
+10,92,0,0, 5 ;Vega
+10,91,0,0, 5
+10,90,0,0, 5
+10,89,0,0, 320
+10,90,0,0, 5
+10,91,0,0, 5
+10,92,0,0, 5
+10,0,0,0,  90
+;
+10,12,0,0, 5 ;Kung Fu Man Restart
+10,11,0,0, 5
+10,10,0,0, 5
+
+[Begin Action 130] ;P1 active cursor
+130,0, 0,0, 3
+130,0, 0,0, 3
+130,0, 0,0, 3
+
+[Begin Action 131] ;P2 active cursor
+131,0, 0,0, 3
+131,0, 0,0, 3
+131,0, 0,0, 3
+
+;----------------------------------------------------
+
+[Begin Action 180] ;P1 Team mode cursor
+180,0, 0,0, 1
+180,0, 3,0, 1
+180,0, 6,0, 1
+180,0, 9,0, 1
+180,0,12,0, 1
+180,0,15,0, 1
+180,0,18,0, 1
+180,0,21,0, 1
+
+[Begin Action 280]
+Interpolate Angle
+800,0, 0,0, 1
+Interpolate Angle
+800,0, 0,0, 100, , , 1,1, 360
+
+[Begin Action 281]
+Interpolate Angle
+2323,0, 0,0, 1
+Interpolate Angle
+2323,0, 0,0, 100, , , 1,1, 360
+
+[Begin Action 281]
+Interpolate Blend
+800,8, 0,0, 170, , A
+Interpolate Blend
+800,8, 0,0, 170, , AS30D256
+
+[Begin Action 190] ;P2 Team mode cursor
+190,0, 0,0, 1
+190,0,-3,0, 1
+190,0,-6,0, 1
+190,0,-8,0, 1
+190,0,-12,0, 1
+190,0,-15,0, 1
+190,0,-18,0, 1
+190,0,-21,0, 1
+
+;-----------------------------------------------------------------
+;Character select screen background
+[SelectBGdef]
+spr = Select.sff  ;Filename of sprite data
+
+
+[SelectBG V2 BG] ;Scrolling background
+type = normal
+layerno = 0
+start = 0,0
+spriteno = 800, 13
+ 
+[SelectBG V2 Particle1] ;Scrolling background
+type = normal
+layerno = 0
+start = 0,0
+spriteno = 800, 3
+mask = 1
+trans = Add
+tile = 1, 1
+velocity = 0, 0.2
+
+ 
+
+[SelectBG V2 Particle2] ;Scrolling background
+type = normal
+layerno = 0
+start = 200, 0
+spriteno = 800, 3
+mask = 1
+trans = Add
+tile = 1, 1
+velocity = 0, 0.4
+
+ 
+
+
+[SelectBG V2 Blur] ;Scrolling background
+type = normal
+layerno = 0
+start = 0,0
+spriteno = 800, 5
+mask = 1
+
+ 
+
+[SelectBG V2 Bar] ;Scrolling background
+type = normal
+layerno = 0
+start = 0,0
+spriteno = 800, 14
+mask = 1
+
+ 
+
+
+[SelectBG V2 Stage] ;Scrolling background
+type = normal
+start = 0, 7
+spriteno = 800, 9
+mask = 1
+
+ 
+
+
+
+[SelectBG V2 Stage] ;Scrolling background
+type = normal
+layerno = 1
+start = 0,0
+spriteno = 800, 10
+mask = 1
+
+ 
+
+
+
+
+[SelectBG V2 Platform] ;Scrolling background
+type = normal
+layerno = 0
+start = 0,0
+spriteno = 800, 7
+mask = 1
+
+ 
+
+
+[SelectBG V2 Platform] ;Scrolling background
+type = Anim
+layerno = 1
+start = 0,0
+mask = 1
+actionno = 281
+ 
+
+
+
+
+[SelectBG V2 BigBar] ;Scrolling background
+type = normal
+layerno = 0
+start = 0,0
+spriteno = 800, 6
+mask = 1
+
+ 
+
+[SelectBG V2 BarPart1] ;Scrolling background
+type = normal 
+layerno = 1
+start = 0,0
+spriteno = 800, 11
+mask = 1
+
+ 
+
+[SelectBG V2 BarPart2] ;Scrolling background
+type = normal
+start = 0,0
+spriteno = 800, 12
+mask = 1
+
+ 
+
+
+[SelectBG V2 BarPartText] ;Scrolling background
+type = normal
+start = 1, 44
+spriteno = 800, 1
+mask = 1
+tile = 1, 0
+tilespacing = 5, 0
+velocity = 0.6, 0
+ 
+
+
+
+[SelectBG V2 BarPartText] ;Scrolling background
+type = normal
+start = 3, 677
+spriteno = 800, 2
+mask = 1
+tile = 1, 0
+tilespacing = 5, 0
+velocity = -0.6, 0
+ 
+
+
+
+
+[SelectBG V2 BarPartText2] ;Scrolling background
+type = normal
+start = 0, -1
+spriteno = 800, 4
+mask = 1
+tilespacing = 5, 0
+layerno = 1
+
+ 
+
+
+
+
+[SelectBG V2 Icon] ;Scrolling background
+start = -600, 50
+mask = 1
+layerno = 1
+type = Anim
+actionno = 280
+ 
+
+
+
+
+
+[SelectBG V2 Icon] ;Scrolling background
+mask = 1
+layerno = 1
+type = Normal
+spriteno = 800, 15
+ 
+
+
+
+
+
+
+;-------------------------------------------------------------------
+[VS Screen]
+time = 150                ;Time to show screen
+fadein.time = 50
+fadeout.time = 25
+;---------------------------------
+;Match text in arcade modes
+match.text = "Match %i"   ;%i can be used for the match number
+match.offset = 20, 709
+match.font = 2,0,1
+;----------------------
+;Big portraits
+p1.spr = 9000,1      ;Do not change from 9000,1
+p1.offset = 28,242      ;Position to put big portrait
+p1.scale = .447,.447
+p1.facing = 1
+p1.window = 0,0, 739,959
+p2.spr = 9000,1
+p2.offset = 1253,242
+p2.scale = .448,.447
+p2.facing = -1
+p2.window = 540,0, 1279,959
+;Names
+p1.name.offset = 246,325  ;Position to put name
+p1.name.font = 8,3, 1     ;Set to -1 for no display
+p1.name.spacing = 0,40;15,25   ;Space between each name for players on the same team
+p2.name.offset = 1033,325
+p2.name.font = 8,1, -1
+p2.name.spacing = 0,40;-15,25
+;-----------------------
+;VS Match up screen background
+[VersusBGdef] 
+
+
+[VersusBG BG] 
+type  = normal
+spriteno = 4525, 0
+start = 0,0
+mask = 1
+tile = 1, 0
+velocity = 0.5, 0
+
+
+[VersusBG BG] 
+type  = normal
+spriteno = 1, 0
+start = 0,0
+mask = 1
+window = 0, 0, 1279, 125
+
+[VersusBG BG] 
+type  = normal
+spriteno = 1, 0
+start = 0,0
+mask = 1
+window = 0, 600, 1279, 720
+
+
+[VersusBG 5] ;VS Logo
+type = Normal
+spriteno = 1, 8
+mask = 1
+
+[VersusBG 5] ;VS Logo
+type = Normal
+spriteno = 2733, 0
+mask = 1
+
+
+[Begin Action 200]
+200,0, 0,0, -1
+
+[Begin Action 201]
+201,0,-70,0, 1, , S
+201,0,-60,0, 1, , S
+201,0,-50,0, 1, , S
+201,0,-40,0, 1, , S
+201,0,-30,0, 1, , S
+201,0,-20,0, 1, , S
+201,0,-13,0, 1, , S
+201,0, -8,0, 1, , S
+201,0, -5,0, 1, , S
+201,0, -2,0, 1, , S
+201,0, -1,0, 1, , S
+201,0, 0,0, -1, , S
+
+[Begin Action 202]
+202,0,70,0, 1
+202,0,60,0, 1
+202,0,50,0, 1
+202,0,40,0, 1
+202,0,30,0, 1
+202,0,20,0, 1
+202,0,13,0, 1
+202,0, 8,0, 1
+202,0, 5,0, 1
+202,0, 2,0, 1
+202,0, 1,0, 1
+202,0, 0,0,-1
+
+[Begin Action 203]
+203,0, 0,0, -1, H, S
+
+[Begin Action 204]
+203,1, 0,0, -1, H, S
+
+[Begin Action 205]
+203,0, 0,0, -1, V, A
+
+[Begin Action 206]
+203,1, 0,0, -1, V, A
+
+[Begin Action 207]
+203,0, 0,0, -1, , S
+
+[Begin Action 208]
+203,1, 0,0, -1, , S
+
+[Begin Action 209]
+203,0, 0,0, -1, HV, A
+
+[Begin Action 210]
+203,1, 0,0, -1, HV, A
+
+;-------------------------------------------------------------------
+;Demo mode definition
+[Demo Mode]
+enabled = 1               ;Set to 1 to enable demo mode, 0 to disable
+select.enabled = 1        ;Set to 1 to display select screen, 0 to disable
+vsscreen.enabled = 0      ;Set to 1 to display versus screen, 0 to disable
+title.waittime = 600      ;Time to wait at title before starting demo mode
+fight.endtime = 1500      ;Time to display the fight before returning to title
+fight.playbgm = 1         ;Set to 1 to enable in-fight BGM, 0 to disable
+fight.stopbgm = 1		  ;Set to 1 to stop title BGM (only if playbgm = 0)
+fight.bars.display = 0    ;Set to 1 to display lifebar, 0 to disable
+intro.waitcycles = 1      ;Cycles to wait before intro cutscene is played again
+debuginfo = 0             ;Set to 0 to hide debugging info (debug mode only)
+
+;-------------------------------------------------------------------
+;Continue screen definition
+[Continue Screen]
+enabled = 1               ;Set to 1 to show continue screen, 0 to disable
+pos = 640,240             ;Position
+;***Known issue*** The display elements below use the fight.def resources
+;instead of the ones defined in this file.
+continue.text = "CONTINUE?"
+continue.font = 1,0,0
+continue.offset = 0,0
+;------------------------------
+;Inactive and active (selected) YES/NO text
+yes.text = "YES"
+yes.font = 1,0,0, 128,128,128
+yes.offset = -80, 60
+yes.active.text = "YES"
+yes.active.font = 1,3,0
+yes.active.offset = -80, 60
+no.text = "NO"
+no.font = 1,0,0, 128,128,128
+no.offset = 80, 60
+no.active.text = "NO"
+no.active.font = 1,3,0
+no.active.offset = 80, 60
+;-------------------------------------------------------------------
+;Game over screen definition
+[Game Over Screen]
+enabled = 1               ;Set to 1 to show game over screen, 0 to disable
+storyboard =              ;Game over storyboard filename
+
+;-------------------------------------------------------------------
+;Victory screen definition
+;This is the screen that is shown when you win a match in arcade mode.
+;It will not be displayed on the last match of arcade mode.
+[Victory Screen]
+enabled = 1
+time = 300                ;Time to show screen
+fadein.time = 8
+fadeout.time = 15
+;---------------------------
+;Winner's portrait and name
+p1.offset = 400,-40
+p1.spr = 9000,2
+p1.facing = 1
+p1.scale = 1,1
+p1.window = 0,0, 1279,500
+p1.name.offset = 40,570
+p1.name.font = 3,3,1
+;-------------------------------------
+;Win quote text
+winquote.text = "Winner!" ;Default win quote text to show
+winquote.offset = 40,615
+winquote.font = 5,0,1
+winquote.window = 38,521, 1241,708
+winquote.textwrap = w     ;Word wrap
+
+;-----------------------
+;Victory screen background
+[VictoryBGdef] 
+
+[VictoryBG 1] 
+type  = normal
+spriteno = 1, 0
+start = 0,0
+window = 0,501, 1279,959
+
+[VictoryBG 2]
+type  = normal
+spriteno = 45255, 0
+start = 0,0
+tile  = 1,1
+window = 0,0, 1279,500
+
+
+[VictoryBG 2]
+type  = normal
+spriteno = 100,1
+start = 0,0
+tile  = 1,1
+window = 0,0, 1279,500
+velocity = 1.5, 1.5
+trans = Sub
+
+[VictoryBG 2]
+type  = normal
+spriteno = 100,1
+start = 0,0
+tile  = 1,1
+window = 0,0, 1279,500
+velocity = 0,1.5
+trans = Sub
+
+
+[VictoryBG 3]
+type  = normal
+spriteno = 100,1
+start = 0,0
+tile  = 1,1
+window = 25,520, 1254,709
+velocity = 0,1.5
+trans = Sub
+
+[VictoryBG 3]
+type  = normal
+spriteno = 100,1
+start = 0,0
+tile  = 1,1
+window = 25,520, 1254,709
+velocity = 0,1.5
+trans = Sub
+
+
+[VictoryBG 3]
+type  = normal
+spriteno = 100,1
+start = 0,0
+tile  = 1,1
+window = 25,520, 1254,709
+velocity = 0,1.5
+trans = Sub
+
+
+
+[VictoryBG 3]
+type  = normal
+spriteno = 100,1
+start = 0,0
+tile  = 1,1
+window = 25,520, 1254,709
+velocity = 0,1.5
+trans = Sub
+
+
+
+
+[VictoryBG 3]
+type  = normal
+spriteno = 100,1
+start = 0,0
+tile  = 1,1
+window = 25,520, 1254,709
+velocity = 0,1.5
+trans = Sub
+
+
+
+
+
+[VictoryBG 3]
+type  = normal
+spriteno = 1, 2
+start = 0,0
+tile  = 1,1
+window = 0, 0, 1279, 219
+mask = 1
+
+
+
+
+
+
+[VictoryBG 3]
+type  = normal
+spriteno = 1, 3
+start = 0,0
+tile  = 1,1
+window = 0, 0, 1279, 219
+mask = 1
+layerno = 1
+
+
+
+
+
+
+
+[VictoryBG 3]
+type = Anim
+start = -602, 49
+tile  = 1,1
+window = 0, 0, 1279, 219
+mask = 1
+actionno = 281
+layerno = 1
+
+
+
+
+
+
+
+
+[VictoryBG 3]
+type = Normal
+start = -386, 18
+window = 0, 0, 1279, 219
+spriteno = 2424, 0
+mask = 1
+layerno = 1
+
+
+
+
+
+
+
+
+
+[VictoryBG 3]
+type = Normal
+start = 14, 42
+window = 0, 0, 1279, 219
+spriteno = 5445, 0
+mask = 1
+tile = 1, 0
+velocity = 0.4, 0
+
+
+
+
+
+
+
+
+
+
+;-------------------------------------------------------------------
+;Win screen definition
+;This is the screen that is shown when you win in arcade mode.
+;It will not be displayed if the winning character has an ending.
+[Win Screen]
+enabled = 1               ;Set to 1 to show win screen, 0 to disable
+wintext.text = "You Are The King Of The Iron Fist!"
+wintext.font = 3,0,0
+wintext.offset = 640,240
+wintext.displaytime = -1
+wintext.layerno = 2
+fadein.time = 32
+pose.time = 300
+fadeout.time = 64
+
+;-------------------------------------------------------------------
+;Game ending screen definition
+;This screen shows up after the Win Screen.
+;It will not be displayed if the winning character has an ending.
+[Default Ending]
+enabled = 0               ;Set to 1 to show default ending, 0 to disable
+storyboard =              ;Default ending storyboard filename
+
+;-------------------------------------------------------------------
+;Ending credits screen definition
+;This screen shows up after the Win Screen and Ending
+[End Credits]
+enabled = 0               ;Set to 1 to show credits, 0 to disable
+storyboard =              ;Credits storyboard filename
+
+;-------------------------------------------------------------------
+;Survival mode results screen definition
+;This is the screen that is shown when you win in survival mode.
+;It will not be displayed if the winning character has an ending.
+[Survival Results Screen]
+enabled = 1
+winstext.text = "Rounds survived: %i"  ;Use %i for win counter
+winstext.font = 3,0,0
+winstext.offset = 640,240
+winstext.displaytime = -1
+winstext.layerno = 2
+fadein.time = 32
+show.time = 300
+fadeout.time = 64
+roundstowin = 10           ;Number of rounds to get win pose (lose pose otherwise)
+
+;-------------------------------------------------------------------
+;Options screen definition
+[Option Info]
+fadein.time = 50
+fadeout.time = 50
+title.offset = 640,38
+title.font = 4,0,0
+cursor.move.snd = 100,0
+cursor.done.snd = 100,1
+cancel.snd = 100,2
+
+;-------------------
+;Options screen background
+[OptionBGdef] 
+
+[OptionBG BG ] ;Title background C
+type  = normal
+spriteno = 1, 0
+layerno = 0
+delta = 0,0

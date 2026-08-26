@@ -1,0 +1,295 @@
+;---------------------------------------------------------------------
+[Characters]
+Goku (Namek)
+Goku OP
+Goku OP 2\Goku OP.def
+Capsule Corp Goku
+Goku SSJG N.M.A\gokugod.def
+MuikuK
+Goku_SS4
+GokuSpiritKiller (JT)\GokuSpiritKiller\GokuSpiritKiller.def
+Goku Omni God
+Goku Black 1000 Years Old\Goku 1000 Years Old.def
+Vegeta 1\Vegeta.def
+VegetaKnewi\VegetaK.def
+VegetaGT
+Vegeta SSJ4 F\Vegeta SSJ4.def
+VEGETA Omni God
+Gogeta 1
+Gogeta (Kaen)\Gogeta (SSJ).def
+Gogeta (SSJ)
+Gogeta SSJ4 Kk\Gogeta SSJ4 K.def
+Vegito 3\Vegito (SSB).def
+Gogeto XQ
+Gogeto Ultra Ego Instinct
+GhostX (1)\GhostX.def
+Gohan (Teen)
+Gohan
+Monarch Beast Gohan
+Bardock 2\Bardock.def
+BrolyK-\BrolyK.def
+Broly f\Broly.def
+Broly (DBS)
+TXR-Broly_SS4 2\TXR-Broly_SS4.def
+Janemba
+Frieza
+Frieza 2\Black Frieza.def
+Cooler OP
+Cooler N.M.A\Cooler.def
+Zen_Buu
+Jiren 2 new\Jiren.def
+Jiren
+HitK
+ChampaK
+Beerus
+GokuBlack
+The Supreme God
+randomselect
+Ichigo_Full_Hollow
+Ichigo 5\Ichigo.def
+IchigoTYBW5\IchigoTYBW.def
+OgichiK
+TensaZangetsu
+Rukia
+ShinjiK
+Renji PK j\Renji PK.def
+Ishida OP
+Kenpachi TYBW
+Urahara [JT] [T]\Urahara.def
+Toshiro(JT)
+Byakuya
+Shunsui
+Genryusai Yamamoto OP1\Genryusai Yamamoto OP.def
+Genryusai Yamamoto
+Aizen Sousuke(JT)zz\Aizen Sousuke(JT).def
+Aizen TYBW
+Ulquiorra
+Ulquiorra raz\Ulquiorra.def
+Grimmjow
+Starrk
+Halibel V2 OP
+Ichibe Hyosube V2
+Yhwach bach jt\Yhwach bach.def
+Asnodt
+Jugram OP
+randomselect
+PTS Naruto OP
+Narutin
+Naruto (TimeSkip) KB,, order=1
+Naruto Uzumaki LMT
+Sasuke(PTS)
+Uchiha Sasuke
+Uchiha Sasuke N.M.A c\Uchiha Sasuke N.M.A.def
+Sasuke Uchiha LMT
+Kakashi  N.M.A
+Jiraiya_JUS
+Neji_JUS OP
+Neji
+DEF_Rock_Lee
+Guy 1\G6_Might_Guy.def
+Gaara 3\Gaara.def
+Gaara
+OrochimaruK
+Legendary Tsunade OP
+Tsunade
+Namikaze Minato ds\Namikaze Minato.def
+MinatoKf\MinatoK.def
+Tobirama Senju\TobiramaSenju.def
+Hiruzen OP
+Senju Hashirama OPi\Senju Hashirama OP.def
+Senju Hashirama N.M.A\Senju Hashirama.def
+Madara 1\Madara3.def
+Uchiha madaraii\Uchiha madara.def
+TXR-Obito Uchiha OP
+ObitoJK
+Uchiha Obito (4th GNW) V. 1.2\Uchiha Obito.def
+Shisui Uchiha OP
+RinnetachiJK
+Itachi (New NMA)\Uchiha Itachi N.M.A\Uchiha Itachi.def
+Pain 5\Pain.def
+Pain V2 OP
+Painnm\Pain.def
+Kisame\Kisamer.def
+Sasori
+Deidara 1\Deidarar.def
+Zabuza OP re-edit
+Kimimaro OP re-edit
+randomselect
+Naruto_BTMi\Naruto_BTM.def
+Naruto Hokage(JT)t\Naruto Hokage(JT).def
+Boruto
+Boruto_Uzumaki_JXM\Boruto_Uzumaki.def
+Boruto_Uzumaki_JXM new 2\Boruto_Uzumaki.def
+Sasuke BTM (JT)
+G6_Sakura_BNG
+Sarada_Uchihai\Sarada_Uchiha.def
+Mitsukik_1\G6_Mitsuki.def
+MomoshikiK
+Kaguyai\Kaguya.def
+Kawashiki
+Code
+Shin Uchiha OP
+KashinKoji
+randomselect
+LuffyYonko (v.4)
+Luffy
+ ;How to add characters
+ ;---------------------
+ ;Use the format:
+ ;    charname, stagefilename
+ ;
+ ;eg. For a player with filename "kfm",
+ ;    and stage filename "stages/mybg.def"
+ ;type (without the semicolon):
+ ;    kfm, stages/mybg.def
+ ;
+ ;If you want to load a different def file, you can enter it
+ ;as a directory plus the def file. This example loads up
+ ;chars/kfm/alt-kfm.def:
+ ;    kfm/alt-kfm.def, stages/mybg.def
+ ;
+ ;If you put "random" as the stagefilename, then a random stage will
+ ;be selected for that player. eg.
+ ;    kfm, random
+ ;
+ ;Zipped characters are also supported.
+ ;Place the ZIP file in the chars/ directory. The syntax is as
+ ;follows:
+ ;    zipname.zip:defname.def, stages/mybg.def
+ ;For example, if you have newsuave.def in suave.zip, the syntax is:
+ ;    suave.zip:newsuave.def, stages/mybg.def
+ ;If your def file has the same name as the zip file (eg. suave.def
+ ;in suave.zip), you can just put the name of the zip file alone:
+ ;    suave.zip, stages/mybg.def
+ ;
+ ;Optional parameters may follow on the same line, separated
+ ;by commas. Each parameter has the form:
+ ;    paramname = paramvalue
+ ;where paramname is the name of the parameter type, and
+ ;paramvalue is the value to assign that parameter.
+ ;The optional parameters are:
+ ;
+ ; - music
+ ;   Set the paramvalue to the name of the music file to use
+ ;   as the BGM for that character. This overrides the bgmusic
+ ;   parameter in the stage's .def file, so you can re-use the
+ ;   same stage for multiple characters, but have a different
+ ;   BGM playing for each person.
+ ;
+ ; - includestage
+ ;   Set the paramvalue to 0 to avoid including this stage
+ ;   in the stage select list (in VS, training modes, etc)
+ ;
+ ; - order
+ ;   Set the paramvalue to the ordering priority to give the
+ ;   character. Valid values are from 1 to 30. A smaller value
+ ;   means you will fight the character sooner. You will never
+ ;   fight an order 2 character before an order 1 character,
+ ;   and never an order 3 character before an order 2 one.
+ ;   For example, you might want to set your boss character
+ ;   to have order=3. The default order value is 1 if you omit
+ ;   this param. See *.maxmatches under [Options] for how to
+ ;   limit the number of matches per order priority.
+ ;
+ ;   Some examples:
+ ;        kfm, stages/mybg.def, includestage=0
+ ;        kfm, stages/mybg.def, music=sound/song.mp3
+ ;        kfm, stages/mybg.def, music=sound/song.mp3, includestage=0
+ ;        kfm, stages/mybg.def, order=3
+ ;
+ ;You can also add a randomize icon to the select screen. To do
+ ;this, put the word "randomselect" on a line of its own, with no
+ ;extra parameters.
+ ;
+ ;Insert your characters below.
+
+;-----------------------
+[ExtraStages]
+stages\uchiha shin stage.def
+stages\uchiha hideout (sitting itachi).def
+stages\the valley of the end.def
+stages\the uchiha hideout destroyed.def
+stages\burning village.def
+stages\tenjiro stage.def
+stages\tailed beast ruins.def
+stages\moonlit battlefield.def
+stages\konoha destroyed.def
+stages\hell dragon.def
+stages\hell dbz.def
+stages\forest - planet centauri.def
+stages\final valley (upper).def
+stages\arctic abyss.def
+stages\akatsuki base destroyed.def
+stages\tsukuyomi.def
+stages\the valley of the end at night.def
+stages\the wasteland at night.def
+stages\the wandenreich.def
+stages\sukuna vs mahoraga.def
+stages\stage of universe survival.def
+stages\senkaimon tybw.def
+stages\ruins of the kagami mansion.def
+stages\rocks.def
+stages\red portal.def
+stages\naruto bridge.def
+stages\kumogakure.def
+stages\kibi.def
+stages\jin woo vs beru.def
+stages\janembashell.def
+stages\impel down level 4 blazing hell.def
+stages\gremmy vs kenpachi.def
+stages\grand quest.def
+stages\gairyu isle japan (night).def
+stages\emilia house.def
+stages\ark maxim.def
+stages\akatsuki stage.def
+stages\abyss.def
+stages\soul king palace 2.def
+stages\toshiro vs bazz b.def
+stages\paths of ymir.def
+stages\noon, gairyu isle.def
+stages\hellverse.def
+stages\double dungeon.def
+stages\valley of the end night.def
+stages\uchiha police department.def
+stages\tokyo ghoul.def
+stages\team 7 vs zabuza and haku.def
+stages\septem singularity.def
+stages\sendai city.def
+stages\salem singularity.def
+stages\sao underworld stage.def
+stages\punk_hazard.def
+stages\orochimaru hideout destroyed.def
+stages\naruto vs pain.def
+stages\mugen train.def
+stages\kurama extraction.def
+stages\kimetsu 2.def
+stages\kabuto's hideout.def
+stages\hidden rain lower.def
+stages\gordeau desert.def
+stages\fate stay night.def
+stages\fate grand order 7.def
+stages\fate 5.def
+stages\distortion world.def
+stages\danafor destroyed.def
+stages\black clover 4.def
+stages\ao no exorcist city stage.def
+stages\onigashima.def
+stages\heart kingdom forest.def
+ ;Put extra stages here. They will be available in VS and Watch modes.
+ ;For example, you can insert "stages/mybg.def".
+
+
+;---------------------------------------------------------------------
+[Options]
+ ;Here you set the maximum number of matches to fight before game ends
+ ;in Arcade Mode. The first number is the number of matches against
+ ;characters with order=1, followed by order=2 and order=3 respectively.
+ ;For example, for 4,3,1 you will fight up to 4 randomly-picked
+ ;characters who have order=1, followed by 3 with order=2 and 1 with
+ ;order=3.
+ ;Up to 30 entries allowed.
+arcade.maxmatches = 6,1,1,0,0,0,0,0,0,0
+
+ ;Maximum number of matches to fight before game ends in Team Mode.
+ ;Like arcade.maxmatches, but applies to Team Battle.
+team.maxmatches = 4,1,1,0,0,0,0,0,0,0

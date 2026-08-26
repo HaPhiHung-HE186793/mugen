@@ -1,0 +1,631 @@
+;---------------------------------------------------------------------
+[Characters]
+ ;How to add characters
+ ;---------------------
+ ;Use the format:
+ ;    charname, stagefilename
+ ;
+ ;eg. For a player with filename "kfm",
+ ;    and stage filename "stages/mybg.def"
+ ;type (without the semicolon):
+ ;    kfm, stages/mybg.def
+ ;
+ ;If you want to load a different def file, you can enter it
+ ;as a directory plus the def file. This example loads up
+ ;chars/kfm/alt-kfm.def:
+ ;    kfm/alt-kfm.def, stages/mybg.def
+ ;
+ ;If you put "random" as the stagefilename, then a random stage will
+ ;be selected for that player. eg.
+ ;    kfm, random
+ ;
+ ;Zipped characters are also supported.
+ ;Place the ZIP file in the chars/ directory. The syntax is as
+ ;follows:
+ ;    zipname.zip:defname.def, stages/mybg.def
+ ;For example, if you have newsuave.def in suave.zip, the syntax is:
+ ;    suave.zip:newsuave.def, stages/mybg.def
+ ;If your def file has the same name as the zip file (eg. suave.def
+ ;in suave.zip), you can just put the name of the zip file alone:
+ ;    suave.zip, stages/mybg.def
+ ;
+ ;Optional parameters may follow on the same line, separated
+ ;by commas. Each parameter has the form:
+ ;    paramname = paramvalue
+ ;where paramname is the name of the parameter type, and
+ ;paramvalue is the value to assign that parameter.
+ ;The optional parameters are:
+ ;
+ ; - music
+ ;   Set the paramvalue to the name of the music file to use
+ ;   as the BGM for that character. This overrides the bgmusic
+ ;   parameter in the stage's .def file, so you can re-use the
+ ;   same stage for multiple characters, but have a different
+ ;   BGM playing for each person.
+ ;
+ ; - includestage
+ ;   Set the paramvalue to 0 to avoid including this stage
+ ;   in the stage select list (in VS, training modes, etc)
+ ;
+ ; - order
+ ;   Set the paramvalue to the ordering priority to give the
+ ;   character. Valid values are from 1 to 30. A smaller value
+ ;   means you will fight the character sooner. You will never
+ ;   fight an order 2 character before an order 1 character,
+ ;   and never an order 3 character before an order 2 one.
+ ;   For example, you might want to set your boss character
+ ;   to have order=3. The default order value is 1 if you omit
+ ;   this param. See *.maxmatches under [Options] for how to
+ ;   limit the number of matches per order priority.
+ ;
+ ;   Some examples:
+ ;        kfm, stages/mybg.def, includestage=0
+ ;        kfm, stages/mybg.def, music=sound/song.mp3
+ ;        kfm, stages/mybg.def, music=sound/song.mp3, includestage=0
+ ;        kfm, stages/mybg.def, order=3
+ ;
+ ;You can also add a randomize icon to the select screen. To do
+ ;this, put the word "randomselect" on a line of its own, with no
+ ;extra parameters.
+ ;
+ ;Insert your characters below.
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Sesshomaru Bakusaiga\Sesshomaru\Sesshomaru.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ulquiorra newei\Ulquiorra\Ulquiorra.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MisakaK 2i\MisakaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Garou\Garou\Garou.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\SeelkadoomKBuff\SeelkadoomK\SeelkadoomK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\DeltaK\DeltaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Goku_SS4 2\Goku_SS4\Goku_SS4.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Itachi (New NMA)\Uchiha Itachi N.M.A\Uchiha Itachi.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MegunaUnleashed NMA 5.3\MegunaV5.def,, order=1
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Yoriichi Tsugikuni\Yoriichi Tsugikuni.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MuzanKJT\MuzanKJT.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\EnelK\EnelK.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Frisk(fanonified)2\Frisk(fanonified).def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\BlackK new\BlackK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\AstolfoKU\AstolfoKU.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gogeta 1\Gogeta 1.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Aizen Sousuke(JT)zz\Aizen Sousuke(JT).def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KokushiboK\KokushiboK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gogeta (Kaen)\Gogeta (SSJ).def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Trunks Rage\Trunks Rage.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Grimmjow N.M.A\Grimmjow.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\HeianSukunaK\HeianSukunaK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Janemba\Janemba.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Aeon\Aeon\Aeon.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Red RiotK\Red RiotK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gaara\Gaara.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Funny_Valentine\Funny_Valentine.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Toshiro(JT)\Toshiro(JT)\Toshiro(JT).def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Dabi_Edit\Dabi\Dabi.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Naruto (TimeSkip) N.M.A\Naruto (TimeSkip) N.M.A.def,, order=1
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ReveK2\ReveK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Naruto Hokage(JT)t\Naruto Hokage(JT).def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\William Vangeance OP - Copy\William Vangeance OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Uchiha madaraii\Uchiha madara.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\darth_vader_jus\darth_vader_jus.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Captain AmericaK\Captain AmericaK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Sonic [Zerf]\Sonic [Zerf]\Sonic\Sonic.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TheFlash 6i\TheFlash.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+randomselect
+randomselect
+randomselect
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ArimaK\ArimaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Alucard JUS\Alucard JUS.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Catastrophe Queen Tatsumaki\Catastrophe Queen Tatsumaki.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\raidenx\raiden.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\AkumaK\AkumaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Vanica\Vanica\Vanica.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Charlotte Katakuri i\Katakuri.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Asnodt\Asnodt\Asnodt.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MomoshikiKjt\MomoshikiK\MomoshikiK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ObitoJK\ObitoJK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Darkseid\Darkseid\Darkseid.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MSH_Shiryuk\MSH_Shiryu.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Yusuke opi - Copy ult\Yusuke.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Superman blue\Superman blue.def,, order=1
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Sasuke BTM (JT)\Sasuke BTM (JT).def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Jiren\Jiren\Jiren.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ChunLiK\ChunLiK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kirito-FD 2\Kirito-FD\Kirito-FD.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\.Cid\.Cid.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MedakaK\MedakaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\RyuK\RyuK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\RuiK\RuiK.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ErzaK i\ErzaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Sinbad\JK-Simbad-V4 OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Cloud\Cloud.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\tourneylogia\tourneylogia.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Rias(JTxKuro) op\Rias(JTxKuro).def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KumagawaK rti\KumagawaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Shunsuin\Shunsui.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\IchigoTYBWiso\IchigoTYBW.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\WonderWomanK\WonderWomanK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Lemillion newi\Lemillion.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MinatoKf\MinatoK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Sukuna_v2.0_Aikijinx_Final_Nerf_FP hwb\Sukuna v2.0 [Aikijinx] Final Nerf FP\Sukuna v2.0 [Aikijinx] Final Nerf.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\VegetaKnewi\VegetaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\YutaK\YutaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TensaZangetsu\TensaZangetsu.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Boruto_Uzumaki_JXM new 2\Boruto_Uzumaki.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Toji (ISO) new\Toji (ISO).def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TC_Luffy_All_Forms 2\TC_Luffy_All_Forms\TC_Luffy_All_Forms.def
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kenshin KJK\Kenshin KJK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\GiyuK2\GiyuK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Adam\Adam\Adam.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\AriaK\AriaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kawajiri kosaku V1.03\Kawajiri Kosaku\Kawajiri Kosaku.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TohkaKU\TohkaKU.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Shishio\Shishio\Shishio.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\G6_Sakura_BNG\G6_Sakura_BNG\G6_Sakura_BNG.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ultimate Yami\Ultimate Yami.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KazukiK\KazukiK.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Uchiha Sasuke (Rinnegan) V. 1\Uchiha Sasuke N.M.A.def
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ichigo(JT)2\Ichigo(JT)\Ichigo(JT).def,, order=1
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kaido-KennedyMugen\Kaido\Kaido.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ZeroK 2i\ZeroK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ChrolloK2\ChrolloK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\BanK\BanK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Caesar_Zeppeli\Caesar_Zeppeli.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KurokoK\KurokoK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Scourge 2i\Scourge.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KurumiK\KurumiK.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Tsuna (ISO)\Tsuna\Tsuna.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Diego_Brando_AU2\Diego Brando AU\Diego Brando AU\Diego Brando AU.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Shadowi\Shadow\Shadow\Shadow\Shadow.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ultimate Archer jtt\Ultimate Archer\Ultimate Archer.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Medusa(Kaen)\Rider Medusa.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Killuaiso\Killuaiso.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\OgichiK\OgichiK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Senju Hashirama N.M.A\Senju Hashirama.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ChaosTanjiro iso\ChaosTanjiro e\ChaosTanjiro.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Megunarb\Meguna.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kurapicajt\Kurapica\Kurapica.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Annie OP\Annie OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Mordred(JTxKuro)\Mordred(JTxKuro).def,, order=1
+WolverineK+
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TharjaRemake\Tharja.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TXR-Kyojuro Rengoku Op\TXR-Kyojuro Rengoku Op\TXR-Kyojuro Rengoku (OPT).def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\VergilK rev\VergilK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gilgamesh ult\Gilgamesh 2```\Gilgamesh.def,, order=1
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\PowerK\Power.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\GyroK\GyroK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Grimmjow\Grimmjow.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KarsK\KarsK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\CSMK\CSMK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Yhwach_bach_jt 5\Yhwach bach jt\Yhwach bach.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\LenaleeK\LenaleeK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\AstaJK\AstaJK.def
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Nazo\Nazo\Nazo.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Springtrapi\Springtrap\Springtrap.def,, order=1
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Jin\Jin\Jin.def,, order=1
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Tomioka Tourney v2\Tomioka Tourney\Tomioka Tourney.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ToumaK+\ToumaK+.def,, order=1
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\JOGOr\JOGO.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Edward8\Edward.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Scorpion\Scorpion\Scorpion.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\JinKazamaK\JinKazamaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\AokijiK\AokijiK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Serpico\Serpico\Serpico.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Cooler N.M.A\Cooler.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Capsule Corp Goku\Capsule Corp Goku.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Hiei OP\Hiei OP.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\YoungerToguro\YoungerToguro\YoungerToguro.def
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Noelle\Noelle\Noelle.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Bertholdt OP re-edit\Bertholdt OP re-edit.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Reiner OP 4\Reiner OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ben_10_V4\Ben_10_V4.DEF,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Izuku_Midoriya_MG9_All_Forms_VERSION_FINALi\Izuku_Midoriya_MG9_All_Forms_VERSION_FINAL\Izuku Midoriya MG9 All Forms VERSION FINAL.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Erwin_op i\Erwin op\Erwin.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Doflamingo4\Doflamingo_Jus\Doflamingo.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ZeldrisK\ZeldrisK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\DreyfusK\DreyfusK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\All Might OP\All Might OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\DerieriK\DerieriK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\JX_ILLUMIi\JX_ILLUMI\JX_ILLUMI.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\GenosK\GenosK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Metal Bat\Metal Bat\Metal Bat.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KashinKoji\KashinKoji\KashinKoji.def
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kenjaku Shinjuku\Kenjaku Shinjuku.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Femto 2\Femto.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TND-Simon_Belmontfi\TND-Simon_Belmont.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\(All-Stars) Ken_Kaneki 2\(All-Stars) Ken_Kaneki\(All-Stars) Ken_Kaneki.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Todoroki War Arc\Todoroki War Arc.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Urahara [JT] [T]\Urahara.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ace V2 [JXM]\Ace.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ShaoKahnK\ShaoKahnK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MegumiK\MegumiK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Levi 5.2i\Levi.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Julius Novachrono jt i\Julius Novachrono jt i\Julius Novachrono.def,, order=1
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\SpongebobK\SpongebobK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\JotaroK\JotaroK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gon_MG9g\Gon MG9\Gon MG9.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Baki Hanma\Baki Hanma.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Lancer (1)\Lancer\Lancer.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Itadorinewjt\Itadori\Itadori.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Maki_JT\Maki (JT)\Maki (JT).def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\KingKni\KingK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ShineGreymon\ShineGreymon.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\StupidNiggerBuu\StupidNiggerBuu.def
+C:\Users\Julian\OneDrive\Mitsukik_1\G6_Mitsuki.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\PPK\PPK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Silver The Hedgehog\Silver\Silver.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Meruem (Normandor)i\Meruem.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gintoki\Gintoki\Gintoki.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Goku SSJG N.M.A\gokugod.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Blastoise\Blastoise\Blastoise.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Makima\Makima\Makima.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ZoroKk\ZoroK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Noel Vermillion\Noel Vermillion.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Akame N.M.A\Akame N.M.A.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ZenitsuJT\Zenitsu\Zenitsu.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Sung Jin-Wooin\Sung Jin-Wooin.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\New Mugen Online\chars\Kurama\Kurama.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Cid Kagenou [JXM]\Kagenou.def
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Fubuki_OP\Fubuki OP\Fubuki OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ren Hakuryuu OP\Ren Hakuryuu OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Hange OP\Hange OP jt\Hange OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Zeref\Zeref [DirectX]\Zeref.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kenshiro OP re-edit\Kenshiro OP re-edit.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Toriko OP re-edit\Toriko OP re-edit.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\AangK\AangK.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Broly (DBS)k\Broly (DBS)\Broly (DBS).def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Escanor RSK i\Escanor RSK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Starrk 2i\Starrk\Starrk.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\EstarossaK\EstarossaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\HulkK\HulkK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Overlord\Overlord.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\MeliodasKJT\MeliodasKJT.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kakashi (War)\Kakashi (War).def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\BakugoK\BakugoK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Natsu\Natsu.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TatsuyaShiba\TatsuyaShiba.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Neji\Neji.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Thorisoi\Thor.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Muichiro\Muichiro\Muichiro.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Vegeta SSJ4 F\Vegeta SSJ4.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gojo new iso jt\Gojo new iso jt.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Wonder Of You\Wonder Of You.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Knuckles [JXM]\Knuckles.def,, order=1
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Suiryu-V3 dublado\Suiryu-V3 dublado\Suiryu-V3 dublado.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Sanemi_7 2\Sanemi_7\Sanemi 7\Sanemi OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Hero Killer Stain OP\Hero Killer Stain OP\Hero Killer Stain OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Mikasa OP4u\Mikasa OP4\Mikasa OP.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Tails\Tails\Tails.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\TerminatorJD\TerminatorJD.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\SoundSonic\SoundSonic\SoundSonic.def,, order=1
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\NeroK\NeroK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\cMahito\Mahito.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Kenjakui\Kenjaku\Kenjaku.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Y toguro\Y Toguro.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\A17K\A17K.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\ArtoriaPendragonK2\ArtoriaPendragonK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Shirou OP\Shirou OP.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Accelerator [Johnny6969]\Accelerator [Johnny6969].def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Rimuru\Rimuru\Rimuru.def,, order=1
+randomselect
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Akaza V4\Akaza V4\Akaza V4.def,, order=1
+randomselect
+randomselect
+randomselect
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\NomuK\NomuK.def
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Josuke N.M.A\Josuke N.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Uchiha Obito (4th GNW) V. 1.9\Uchiha Obito.def
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ultimate Dio\Ultimate Dio.def,, order=1
+empty
+empty
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\GowtherK\GowtherK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Jonathan JVL i\Jonathan JVL\Jonathan JVL.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\GokuBlack\GokuBlack\GokuBlack.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\AlibabaK\AlibabaK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\IsshikiKU\IsshikiKU.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Gol_D_Roger [JXM] 2\kaiser_Roger.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Ultimate ThanosK\Ultimate ThanosK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\LuckK\LuckK.def,, order=1
+C:\Users\Julian\OneDrive\Desktop\Mugen World EX Ikemen (Tourni)\chars\Jotaro Kujo N.M.A\Jotaro Kujo N.M.A.def
+;-----------------------
+[ExtraStages]
+ ;Put extra stages here. They will be available in VS and Watch modes.
+ ;For example, you can insert "stages/mybg.def".
+stages\Trainning room v3.def
+stages\inside frog.def
+stages\yuta's domain.def
+stages\xmvssf-showdownintheparknight.def
+stages\valentine mansion.def
+stages\uchiha shin stage.def
+stages\uchiha hideout (sitting itachi).def
+stages\toki no hazama.def
+stages\thenegativezone.def
+stages\the wasteland at night.def
+stages\the valley of the end.def
+stages\the uchiha hideout destroyed.def
+stages\tenchi bridge.def
+stages\team 7 vs zabuza and haku.def
+stages\tailed beast ruins.def
+stages\streetofdoom.def
+stages\scarlet king.def
+stages\savageland.def
+stages\sasuke_vs_killerbee.def
+stages\hospital roof.def
+stages\onslaught.def
+stages\neo megalovania.def
+stages\naruto vs pain.def
+stages\naruto vs orochimaru.def
+stages\moonlit battlefield.def
+stages\xx'orchid'xx.def
+stages\lightning desert.def
+stages\lava dimension.def
+stages\konoha destroyed.def
+stages\inner world.def
+stages\infinite tsukuyomi.def
+stages\ice torment.def
+stages\ikplus.def
+stages\hidden_sand.def
+stages\hidden sand.def
+stages\heavensrealm.def
+stages\graveyard.def
+stages\gothamrooftops.def
+stages\four-tails naruto vs orochimaru.def
+stages\forest of dead trees.def
+stages\forest at night.def
+stages\final valley (upper).def
+stages\ruins-2.def
+stages\dmc4-fortunacity.def
+stages\carmelldc-starroinvasion.def
+stages\dbzgero.def
+stages\chunin exams (preliminary).def
+stages\chunin exam preliminaries.def
+stages\cell_max_laboratory_boss_normal.def
+stages\cell_max_laboratory_boss_destruction_final.def
+stages\cell_max_laboratory_boss_destruction.def
+stages\celia.def
+stages\building a utopia.def
+stages\boss arena.def
+stages\fnfmods_ddto_bigmonika.def
+stages\madara vs kages.def
+stages\double dungeon.def
+stages\akatsuki base destroyed.def
+;---------------------------------------------------------------------
+[Options]
+ ;Here you set the maximum number of matches to fight before game ends
+ ;in Arcade Mode. The first number is the number of matches against
+ ;characters with order=1, followed by order=2 and order=3 respectively.
+ ;For example, for 4,3,1 you will fight up to 4 randomly-picked
+ ;characters who have order=1, followed by 3 with order=2 and 1 with
+ ;order=3.
+ ;Up to 30 entries allowed.
+arcade.maxmatches = 6,1,1,0,0,0,0,0,0,0
+
+ ;Maximum number of matches to fight before game ends in Team Mode.
+ ;Like arcade.maxmatches, but applies to Team Battle.
+team.maxmatches = 4,1,1,0,0,0,0,0,0,0

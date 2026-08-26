@@ -1,0 +1,52 @@
+# IDE / OS / runtime output
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak
+*.old
+Thumbs.db
+Desktop.ini
+.VSelect.opt
+
+# Executables and tools
+*.exe
+*.dll
+
+# Large game assets: never upload accidentally
+*.sff
+*.snd
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.mid
+*.midi
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tga
+*.psd
+*.zip
+*.rar
+*.7z
+*.jar
+
+# Unknown/temporary variants of large MUGEN assets
+*.sff*
+*.snd*
+
+# Player-generated state. Track config.json explicitly below.
+save/*
+!save/config.json
+
+# Local per-file backups must not be pushed
+_local_backups/
+
+# Character packs and fonts are third-party content and are too large/noisy
+# for the baseline. Before editing a character text file, add a narrow
+# exception here and commit that original file first.
+chars/
+font/
