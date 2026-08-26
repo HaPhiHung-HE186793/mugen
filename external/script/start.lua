@@ -876,12 +876,47 @@ function start.f_faceOffset(col, row, key)
 	return 0
 end
 
+-- Character select hold-repeat settings (frames at 60 FPS).
+-- A direction moves once immediately, waits briefly, then repeats quickly.
+start.t_cursorRepeat = {}
+local cursorRepeatDelay = 14
+local cursorRepeatInterval = 3
+
+function start.f_cursorRepeat(cmd)
+	local state = start.t_cursorRepeat[cmd] or {dir = '', time = 0}
+	local held = ''
+	for _, dir in ipairs({'U', 'D', 'B', 'F'}) do
+		if commandGetState(main.t_cmd[cmd], '/' .. dir) then
+			held = dir
+			break
+		end
+	end
+	if held == '' then
+		state.dir = ''
+		state.time = 0
+	elseif state.dir ~= held then
+		state.dir = held
+		state.time = 0
+	else
+		state.time = state.time + 1
+	end
+	start.t_cursorRepeat[cmd] = state
+	if held ~= '' and state.time >= cursorRepeatDelay and (state.time - cursorRepeatDelay) % cursorRepeatInterval == 0 then
+		return held
+	end
+	return nil
+end
+
 --returns correct cell position after moving the cursor
 function start.f_cellMovement(selX, selY, cmd, side, snd, dir)
 	local tmpX = selX
 	local tmpY = selY
 	local found = false
-	if main.f_input({cmd}, {'$U'}) or dir == 'U' then
+	local inputDir = dir
+	if dir == nil then
+		inputDir = start.f_cursorRepeat(cmd)
+	end
+	if main.f_input({cmd}, {'$U'}) or inputDir == 'U' then
 		for i = 1, motif.select_info.rows do
 			selY = selY - 1
 			if selY < 0 then
@@ -902,7 +937,7 @@ function start.f_cellMovement(selX, selY, cmd, side, snd, dir)
 				break
 			end
 		end
-	elseif main.f_input({cmd}, {'$D'}) or dir == 'D' then
+	elseif main.f_input({cmd}, {'$D'}) or inputDir == 'D' then
 		for i = 1, motif.select_info.rows do
 			selY = selY + 1
 			if selY >= motif.select_info.rows then
@@ -923,7 +958,7 @@ function start.f_cellMovement(selX, selY, cmd, side, snd, dir)
 				break
 			end
 		end
-	elseif main.f_input({cmd}, {'$B'}) or dir == 'B' then
+	elseif main.f_input({cmd}, {'$B'}) or inputDir == 'B' then
 		if dir ~= nil then
 			found, selX = start.f_searchEmptyBoxes(selX, selY, side, -1)
 		else
@@ -941,7 +976,7 @@ function start.f_cellMovement(selX, selY, cmd, side, snd, dir)
 				end
 			end
 		end
-	elseif main.f_input({cmd}, {'$F'}) or dir == 'F' then
+	elseif main.f_input({cmd}, {'$F'}) or inputDir == 'F' then
 		if dir ~= nil then
 			found, selX = start.f_searchEmptyBoxes(selX, selY, side, 1)
 		else
@@ -1948,6 +1983,7 @@ function start.f_selectScreen()
 	local t_teamMenu = {{}, {}}
 	local blinkCount = 0
 	local counter = 0 - motif.select_info.fadein_time
+	start.t_cursorRepeat = {}
 	-- generate team mode items table
 	for side = 1, 2 do
 		-- start with all default teammode entires
