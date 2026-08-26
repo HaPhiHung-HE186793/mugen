@@ -354,6 +354,56 @@ time = 15
 
 [Statedef -1]
 
+; Tactical AI layer. These decisions are evaluated before the original
+; random move selection, but still leave punishable gaps and consume power.
+[State Smart AI, Threat Guard]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = (EnemyNear,MoveType = A && P2BodyDist x <= 120) || EnemyNear,NumProj > 0
+trigger1 = Random < (AILevel * 110)
+value = Cond(StateType = A,132,130)
+
+[State Smart AI, Close Recovery Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist x = [0,55] && P2BodyDist y = [-35,25]
+trigger1 = Random < (AILevel * 110)
+value = 300
+
+[State Smart AI, Powered Recovery Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Power >= 1000
+triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist x = [45,105] && P2BodyDist y = [-35,25]
+trigger1 = Random < (AILevel * 100)/3
+value = 1700
+
+[State Smart AI, Anti Air Pursuit]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && EnemyNear,StateType = A
+triggerall = P2BodyDist x = [25,190] && P2BodyDist y < -35
+trigger1 = Random < (AILevel * 100)/3
+value = 45
+
+[State Smart AI, Projectile Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Power >= 100
+triggerall = EnemyNear,NumProj > 0 && P2BodyDist x >= 130
+trigger1 = Random < (AILevel * 100)/5
+value = 400
+
+[State Smart AI, Knockdown Pressure]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Power >= 500
+triggerall = EnemyNear,StateType = L && P2BodyDist x = [45,180]
+trigger1 = Random < (AILevel * 100)/4
+value = 750
+
 ;---------------------------------------------------------------------------
 
 [State -1]
@@ -368,7 +418,7 @@ type = ChangeState
 triggerall = stateno != 100 && stateno != 105 && statetype != A && statetype != C && movetype != A && movetype != H && (roundstate=2) && (alive) && ctrl
 value = 100
 trigger1 = !AIlevel && command = "FF"
-trigger2 = (AIlevel) && (p2bodydist X > 100) && random%20=0
+trigger2 = AILevel && P2BodyDist X > 100 && (EnemyNear,MoveType != A || P2BodyDist X > 220) && Random < (AILevel * 100)
 
 ;---------------------------------------------------------------------------
 
@@ -377,13 +427,13 @@ type = ChangeState
 triggerall = stateno != 100 && stateno != 105 && statetype != A && statetype != C && movetype != A && movetype != H && (roundstate=2) && (alive) && ctrl
 value = 105
 trigger1 = !(AIlevel) && (command = "BB")
-trigger2 = (AIlevel) && p2bodydist x < 100 && p2movetype = A && p2statetype = L && random%20=0
+trigger2 = AILevel && P2BodyDist x < 100 && P2MoveType = A && P2StateType != L && Random < (AILevel * 100)/4
 
 ;---------------------------------------------------------------------------
 
 [State -1]
 type = ChangeState
-trigger1 = AILevel && random%2 = 0 && roundstate = 2 && ctrl && (((p2bodydist x <= 70 && p2movetype = A)) || cond(numenemy > 0, ((p2bodydist x <= 70 &&enemynear,numhelper&&p2movetype = A)||enemynear,numproj),0))
+trigger1 = AILevel && Random < (AILevel * 110) && RoundState = 2 && Ctrl && (((P2BodyDist x <= 100 && P2MoveType = A)) || Cond(NumEnemy > 0, ((P2BodyDist x <= 100 && EnemyNear,NumHelper && P2MoveType = A) || EnemyNear,NumProj),0))
 value = cond(statetype = A,132,130)
 
 ;---------------------------------------------------------------------------
@@ -393,7 +443,7 @@ type = ChangeState
 value = 500
 triggerall = power < 3000 &&  statetype = S  && movetype != H && (roundstate=2) && (alive) && ctrl
 trigger1 = !(AIlevel) && command = "s"
-trigger2 = (AIlevel) && p2bodydist X > 80 && P2statetype = L
+trigger2 = AILevel && P2BodyDist X > 160 && P2StateType = L && EnemyNear,MoveType != A
 
 ;---------------------------------------------------------------------------
 
@@ -430,7 +480,7 @@ triggerall = enemy,life <= lifemax/2
 value = 3000
 triggerall = teammode = single && power >= 3000 && statetype != A && movetype != H && (roundstate=2) && (alive) && (ctrl||numhelper(9999)>0)
 trigger1 = !AIlevel && command = "super"
-trigger2 = AIlevel && (p2bodydist X <= 160) && P2statetype != A
+trigger2 = AILevel && P2BodyDist X <= 200 && (EnemyNear,MoveType = H || EnemyNear,StateType = L) && Random < (AILevel * 100)/3
 
 ;---------------------------------------------------------------------------
 
