@@ -3,6 +3,62 @@
 ;===============================================================================
 [Statedef -2]
 
+; Escape a real combo after several hits. The assassin step costs power and
+; prevents Hit from spending an entire round locked in hit-stun.
+[State Smart AI, Combo Break]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = MoveType = H && StateType != A
+triggerall = StateNo = [5000,5071]
+triggerall = GetHitVar(HitCount) >= 3 && Power >= 500
+trigger1 = Random < (AILevel * 100)/8
+value = Cond(BackEdgeBodyDist < 60,430,Cond(Random < 500,430,440))
+ignorehitpause = 1
+
+; When cornered, use the invulnerable assassin step instead of backing into
+; the wall or waiting for another block string.
+[State Smart AI, Corner Escape]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Power >= 250
+triggerall = BackEdgeBodyDist < 55
+triggerall = EnemyNear,MoveType = A && P2BodyDist x = [-130,130]
+trigger1 = Random < (AILevel * 100)/4
+value = 430
+
+; In simul/tag fights, answer an attacker that has reached Hit's back instead
+; of continuing an action aimed at the other side of the screen.
+[State Smart AI, Rear Threat]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Power >= 250
+triggerall = EnemyNear,MoveType = A
+triggerall = P2BodyDist x = [-180,-10]
+trigger1 = Random < (AILevel * 100)/4
+value = 440
+
+; Spend meter on Time Prison when a nearby opponent commits to an attack.
+[State Smart AI, Time Prison Counter]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Power >= 1000
+triggerall = EnemyNear,MoveType = A && EnemyNear,StateType != L
+triggerall = P2BodyDist x = [-145,145]
+triggerall = P2BodyDist y = [-55,35]
+trigger1 = InGuardDist && Random < (AILevel * 100)/5
+value = 1500
+
+; Icy Glare is a ranged answer to projectile pressure, not a random neutral
+; move. This gives Hit room to reposition against projectile-heavy enemies.
+[State Smart AI, Icy Projectile Response]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Power >= 500
+triggerall = NumHelper(1001) = 0 && NumHelper(1150) = 0
+triggerall = EnemyNear,NumProj > 0 && P2BodyDist x >= 70
+trigger1 = Random < (AILevel * 100)/4
+value = 1000 + Var(16)
+
 ; Smart assassin layer: exploit recovery windows before random neutral actions.
 [State Smart AI, Close Punish]
 type = ChangeState
@@ -57,8 +113,8 @@ Value = 70
 type = ChangeState
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-triggerall = (p2bodydist x < 50 && p2movetype = A) || (enemy,numproj > 0)
-trigger1 = random < (ailevel * 100)/2
+triggerall = (p2bodydist x < 80 && p2movetype = A) || (enemy,numproj > 0)
+trigger1 = random < (ailevel * 100)
 value = ifelse(statetype = A,132,130)
 
 [State 0, Power Charge]
