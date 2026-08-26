@@ -13361,9 +13361,8 @@ value = 1
 
 [State 1801]
 type=TargetState
-triggerall=enemy,stateno = 6800
-triggerall=enemy,stateno != 5050
-triggerall=enemy,stateno != [6805,6806]
+triggerall=NumTarget > 0
+triggerall=Target,StateNo = 6800
 trigger1 = animelem = 18
 value=6805
 Persistent=0
@@ -17089,6 +17088,7 @@ time = 1
 [State 6800]
 type = Selfstate
 trigger1 = enemynear,stateno != 1801
+trigger2 = time >= 220
 value = 5110
 
 ;---------------------------------------------------------------------------
