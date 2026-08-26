@@ -123,4 +123,12 @@ chars/Goku OP 2/*
 !chars/Goku OP 2/SSG.cns
 !chars/Goku OP 2/SSGSS.cns
 !chars/Goku OP 2/MG.cns
+!chars/Broly (DBS)/
+chars/Broly (DBS)/*
+!chars/Broly (DBS)/Broly (DBS).def
+!chars/Broly (DBS)/-/
+chars/Broly (DBS)/-/*
+!chars/Broly (DBS)/-/Broly (DBS).cmd
+!chars/Broly (DBS)/-/Broly (DBS).cns
+!chars/Broly (DBS)/-/common1.cns
 font/
