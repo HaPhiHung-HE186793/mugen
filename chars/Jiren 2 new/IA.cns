@@ -247,6 +247,90 @@ trigger1 = 1
 value = 3
 persistent = 10
 
+; Adaptive threat level: 0 = observe, 1 = engaged, 2 = serious, 3 = full power.
+; The level only rises during a round, so Jiren remembers what the opponent
+; has demonstrated instead of becoming passive again when they spend meter.
+[State Smart AI, Reset Threat Assessment]
+type = VarSet
+trigger1 = RoundState != 2
+var(57) = 0
+
+[State Smart AI, Opponent Earns Attention]
+type = VarSet
+triggerall = AILevel > 0 && RoundState = 2 && Var(57) < 1
+trigger1 = EnemyNear,Power >= 1000
+trigger2 = EnemyNear,Life < EnemyNear,LifeMax * 0.9
+trigger3 = Life < LifeMax * 0.9
+var(57) = 1
+
+[State Smart AI, Opponent Demands Serious Power]
+type = VarSet
+triggerall = AILevel > 0 && RoundState = 2 && Var(57) < 2
+trigger1 = EnemyNear,Power >= 2500
+trigger2 = EnemyNear,Life < EnemyNear,LifeMax * 0.7
+trigger3 = Life < LifeMax * 0.75
+var(57) = 2
+
+[State Smart AI, Opponent Demands Everything]
+type = VarSet
+triggerall = AILevel > 0 && RoundState = 2 && Var(57) < 3
+trigger1 = EnemyNear,Power >= 4000
+trigger2 = EnemyNear,Life < EnemyNear,LifeMax * 0.45
+trigger3 = Life < LifeMax * 0.5
+var(57) = 3
+
+; Reserve the required meter and answer each proven threat level in sequence.
+; These decisions precede supers so Jiren cannot accidentally spend the meter
+; that he needs to reveal the next level of power.
+[State Smart AI, Reveal First Level]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(3) = 0 && Var(57) >= 1
+trigger1 = Power >= 3000
+value = 1600
+
+[State Smart AI, Reveal Serious Level]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(3) = 1 && Var(57) >= 2
+trigger1 = Power >= 3000
+value = 1700
+
+[State Smart AI, Reveal Full Power]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(3) = 2 && Var(57) >= 3
+trigger1 = Power >= 3000
+value = 1800
+
+; Calm defence: react to a real threat instead of attacking through it.
+[State Smart AI, Threat Guard]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(57) > 0
+triggerall = (P2MoveType = A && P2BodyDist X < 180) || EnemyNear,NumProj > 0
+trigger1 = Random < (AILevel * 70) + (Var(57) * 60)
+value = 130
+
+; Create space when a close attack is read and the rear edge is available.
+[State Smart AI, Measured Retreat]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(57) > 0 && BackEdgeBodyDist > 60
+triggerall = P2MoveType = A && P2BodyDist X < 75
+trigger1 = Random < (AILevel * 45) + (Var(57) * 50)
+value = 70
+
+; Punish recovery only after the opponent has committed to an action.
+[State Smart AI, Recovery Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(57) > 0 && Power >= 500
+triggerall = P2BodyDist X < 65
+trigger1 = P2MoveType = H && Random < (AILevel * 65) + (Var(57) * 60)
+trigger2 = P2StateType = L && Random < (AILevel * 55) + (Var(57) * 50)
+value = 1000
+
 [State 0, Forwards]
 Type = ChangeState
 Trigger1 = AILevel
@@ -257,8 +341,8 @@ Trigger1 = StateNO != 102
 Trigger1 = StateNO != 105
 Trigger1 = StateNO != 106
 Trigger1 = P2BodyDist X >= 40
-Trigger1 = EnemyNear,MoveType != A || !EnemyNear,NumProj
-Trigger1 = Random < (AILevel * 300)
+Trigger1 = EnemyNear,MoveType != A && EnemyNear,NumProj = 0
+Trigger1 = Random < (AILevel * 35) + (Var(57) * 90)
 Value = 60
 
 
@@ -281,7 +365,8 @@ triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
 triggerall = p2bodydist x <= 30
-trigger1 = random < (ailevel * 300)
+triggerall = p2movetype != A || p2movetype = H
+trigger1 = random < (ailevel * 55) + (var(57) * 80)
 value = 200
 
 
@@ -298,7 +383,7 @@ value = ifelse(statetype = A,132,130)
 
 [State 0, Guard]
 type = assertspecial
-trigger1 = ailevel > 0 && roundstate = 2
+trigger1 = ailevel > 0 && roundstate = 2 && var(57) = 0
 flag = nostandguard
 flag2 = nocrouchguard
 flag3 = noairguard
@@ -455,7 +540,7 @@ type = ChangeState
 triggerall = var(3) = 0
 triggerall = power >= 3000
 triggerall = statetype != A
-triggerall = life <= (lifemax*0.75)
+triggerall = life <= (lifemax*0.75) || var(57) >= 1
 triggerall = ailevel > 0 && roundstate = 2
 trigger1 = ctrl
 value = 1600
@@ -465,7 +550,7 @@ type = ChangeState
 triggerall = var(3) < 2
 triggerall = power >= 3000
 triggerall = statetype != A
-triggerall = life <= (lifemax*0.5)
+triggerall = life <= (lifemax*0.5) || var(57) >= 2
 triggerall = ailevel > 0 && roundstate = 2
 trigger1 = ctrl
 value = 1700
@@ -475,7 +560,7 @@ type = ChangeState
 triggerall = var(3) < 3
 triggerall = power >= 3000
 triggerall = statetype != A
-triggerall = life <= (lifemax*0.25)
+triggerall = life <= (lifemax*0.25) || var(57) >= 3
 triggerall = ailevel > 0 && roundstate = 2
 trigger1 = ctrl
 value = 1800
