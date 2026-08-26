@@ -174,8 +174,8 @@ Trigger1 = StateNO != 105
 Trigger1 = StateNO != 106
 Trigger1 = P2BodyDist X >= 40
 Trigger1 = P2BodyDist y = 0
-Trigger1 = EnemyNear,MoveType != A || !EnemyNear,NumProj
-Trigger1 = Random < (AILevel * 300)
+Trigger1 = EnemyNear,MoveType != A && EnemyNear,NumProj = 0
+Trigger1 = Random < (AILevel * 90)
 Value = 60
 
 
@@ -190,8 +190,8 @@ Trigger1 = StateNO != 105
 Trigger1 = StateNO != 106
 Trigger1 = P2BodyDist X >= 40
 Trigger1 = P2BodyDist y >= 5
-Trigger1 = EnemyNear,MoveType != A || !EnemyNear,NumProj
-Trigger1 = Random < (AILevel * 300)
+Trigger1 = EnemyNear,MoveType != A && EnemyNear,NumProj = 0
+Trigger1 = Random < (AILevel * 90)
 Value = 650
 
 
@@ -240,8 +240,7 @@ value = 300
 
 [State 0, B]
 type = ChangeState
-triggerall = var(2) = 7
-triggerall = var(2) = 6
+triggerall = var(2) = [6,7]
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
@@ -681,7 +680,8 @@ triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl 
 Triggerall = numhelper(20002) = 0
 triggerall = power >= 0
-trigger1=random<(ailevel * 500)*5
+triggerall = EnemyNear,MoveType = H || p2bodydist x >= 160
+trigger1 = random < (ailevel * 100)/6
 value=200000
 
 [State 0, Kamehameha]
@@ -691,8 +691,9 @@ Triggerall=numhelper(15600)=0
 triggerall = power >= 0
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-triggerall = p2bodydist x >= 0
-trigger1 = random < (ailevel * 500)*5
+triggerall = p2bodydist x >= 100
+triggerall = EnemyNear,MoveType = H || p2bodydist x >= 180
+trigger1 = random < (ailevel * 100)/6
 value = 30010
 
 [State 0, Kamehameha]
@@ -702,8 +703,9 @@ Triggerall=numhelper(156000)=0
 triggerall = power >= 0
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-triggerall = p2bodydist x >= 0
-trigger1 = random < (ailevel * 500)*5
+triggerall = p2bodydist x >= 100
+triggerall = EnemyNear,MoveType = H || p2bodydist x >= 180
+trigger1 = random < (ailevel * 100)/6
 value = 210000
 
 [State 0, Kamehameha]
@@ -713,8 +715,9 @@ Triggerall=numhelper(156000)=0
 triggerall = power >= 0
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-triggerall = p2bodydist x >= 0
-trigger1 = random < (ailevel * 500)*5
+triggerall = p2bodydist x >= 100
+triggerall = EnemyNear,MoveType = H || p2bodydist x >= 180
+trigger1 = random < (ailevel * 100)/6
 value = 30005
 
 [State 0, Kamehameha]
@@ -724,7 +727,9 @@ Triggerall=numhelper(1560000)=0
 triggerall = power >= 0
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-trigger1 = random < (ailevel * 900)*5
+triggerall = p2bodydist x >= 100
+triggerall = EnemyNear,MoveType = H || p2bodydist x >= 180
+trigger1 = random < (ailevel * 100)/6
 value = 3200
 
 [State 0, Kamehameha]
@@ -734,7 +739,9 @@ Triggerall=numhelper(15600000)=0
 triggerall = power >= 0
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-trigger1 = random < (ailevel * 900)*5
+triggerall = p2bodydist x >= 100
+triggerall = EnemyNear,MoveType = H || p2bodydist x >= 180
+trigger1 = random < (ailevel * 100)/6
 value = 3600
 
 
@@ -745,7 +752,9 @@ Triggerall=numhelper(15600000)=0
 triggerall = power >= 0
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-trigger1 = random < (ailevel * 900)*5
+triggerall = p2bodydist x >= 100
+triggerall = EnemyNear,MoveType = H || p2bodydist x >= 180
+trigger1 = random < (ailevel * 100)/6
 value = 3700
 
 
@@ -792,8 +801,9 @@ triggerall = power >= 1500
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-triggerall = p2bodydist x >= 100
-trigger1 = random < (ailevel * 100)
+triggerall = p2bodydist x >= 180
+triggerall = EnemyNear,StateType = L || EnemyNear,MoveType = H || p2bodydist x >= 280
+trigger1 = random < (ailevel * 100)/8
 value = 1600
 
 [State 0,Kamehameha]
@@ -1089,7 +1099,9 @@ Triggerall = Life <= 2000
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-trigger1 = random < (ailevel * 500)
+triggerall = p2bodydist x >= 220
+triggerall = EnemyNear,StateType = L || EnemyNear,MoveType = H || p2bodydist x >= 320
+trigger1 = random < (ailevel * 100)/10
 value = 3000
 
 [State -1, Genkidama Charge]
@@ -1110,7 +1122,8 @@ Trigger1 = Life <= 200
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
-trigger1 = random < (ailevel * 700)
+triggerall = p2bodydist x >= 160
+trigger1 = random < (ailevel * 100)/5
 value = 3000
 
 
