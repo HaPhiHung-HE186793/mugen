@@ -3,6 +3,27 @@
 ;===============================================================================
 [Statedef -2]
 
+; Smart assassin layer: exploit recovery windows before random neutral actions.
+[State Smart AI, Close Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A
+triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist x = [-45,45]
+triggerall = P2BodyDist y = [-45,45]
+trigger1 = Random < (AILevel * 115)
+value = 200 + Var(15)
+
+[State Smart AI, Midrange Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Power >= 250
+triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist x = [45,170]
+triggerall = P2BodyDist y = [-50,35]
+trigger1 = Random < (AILevel * 105)
+value = 430
+
 [state 0]
 type = lifeadd
 trigger1 = life <= 50
@@ -47,9 +68,9 @@ Triggerall = AILevel > 0
 Triggerall = Ctrl
 Triggerall = Pos y = 0
 Triggerall = EnemyNear,life > 0
-Triggerall = P2BodyDist x > Cond(Enemy,StateType = L,40,100)
+Triggerall = P2BodyDist x > Cond(Enemy,StateType = L,140,260)
 Triggerall = StateType != A
-Trigger1 = Random < (AILevel*100)/3
+Trigger1 = Random < (AILevel*100)/6
 Trigger1 = Enemy,Stateno != 5120 
 Value = 500
 
@@ -58,7 +79,7 @@ Type = ChangeState
 Triggerall = Time >= 12
 Triggerall = Stateno = 500
 Triggerall = AILevel > 0
-Trigger1 = ((P2BodyDist x < 100) && Enemy,StateType != L) || (Enemy,NumProj > 0)
+Trigger1 = ((P2BodyDist x < 190) && Enemy,StateType != L) || (Enemy,NumProj > 0)
 Trigger2 = Power >= PowerMax
 Trigger3 = Enemy,PrevStateno = 500
 Trigger4 = Enemy,MoveType = A 
@@ -69,7 +90,7 @@ Value = 501
 [State 0, A]
 Type = ChangeState
 Triggerall = Enemy,statetype != L
-Triggerall = (Enemy,Stateno != 5100 || Enemy,Stateno != 5101 || Enemy,Stateno != 5110)
+Triggerall = (Enemy,Stateno != 5100 && Enemy,Stateno != 5101 && Enemy,Stateno != 5110)
 Triggerall = StateType != A
 Triggerall = AILevel > 0 && RoundState = 2
 Triggerall = Ctrl
@@ -81,7 +102,7 @@ Value = 200+Var(15)
 [State 0, C]
 Type = ChangeState
 Triggerall = Enemy,StateType != L
-Triggerall = (Enemy,Stateno != 5100 || Enemy,Stateno != 5101 || Enemy,Stateno != 5110)
+Triggerall = (Enemy,Stateno != 5100 && Enemy,Stateno != 5101 && Enemy,Stateno != 5110)
 Triggerall = StateType != A
 Triggerall = AILevel > 0 && RoundState = 2
 Triggerall = Ctrl
@@ -234,8 +255,10 @@ triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
 triggerall = p2bodydist x >= 50
+triggerall = p2bodydist x <= 280
 triggerall = ctrl || numhelper(700) > 0
-trigger1 = random < (ailevel * 100)
+trigger1 = enemynear,movetype = A && random < (ailevel * 100)/5
+trigger2 = enemynear,movetype = H && random < (ailevel * 100)/7
 value = 1100
 
 [State 0, 3 Punches or so]
@@ -245,9 +268,11 @@ triggerall = StateType != A
 Triggerall = AILevel > 0 && RoundState = 2
 Triggerall = ctrl
 Trigger1 = P2BodyDist x = [100,300]
-Trigger1 = Cond(Power >= 1500,Random < (AILevel * 100),Random < (AILevel * 100)/2)
+Trigger1 = EnemyNear,MoveType = H
+Trigger1 = Cond(Power >= 1500,Random < (AILevel * 100)/2,Random < (AILevel * 100)/4)
 Trigger2 = P2BodyDist x = [150,400]
-Trigger2 = Cond(Power >= 1500,Random < (AILevel * 100)/2,Random < (AILevel * 100)/4)
+Trigger2 = EnemyNear,StateType = L
+Trigger2 = Cond(Power >= 1500,Random < (AILevel * 100)/4,Random < (AILevel * 100)/8)
 Value = Cond(Random >= 500 && Var(44),Cond(Random >= 500,501600,501400),1200)
 
 [State 0, Dead Blow]
@@ -266,12 +291,12 @@ triggerall = power >= 1000
 triggerall = StateType != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = (ctrl||numhelper(700) > 0)
-Triggerall = P2BodyDist y = [10,-30]
-TriggerALL = P2BodyDist X>=35||Life<LifeMax/2&&P2BodyDist X>=15
+Triggerall = P2BodyDist y = [-30,10]
+TriggerALL = P2BodyDist X >= Cond(Life < LifeMax/2,15,35)
 TriggerALL = P2BodyDist X<=150
-Trigger1 = Power<1000&&Random<(AILevel*100)/15
-Trigger2 = Power>=1000&&Random<(AILevel*100)/12
-Trigger3 = Life<LifeMax/2&&Random<(AILevel*100)/3
+Trigger1 = EnemyNear,MoveType = H && Random < (AILevel*100)/5
+Trigger2 = EnemyNear,MoveType = A && Random < (AILevel*100)/10
+Trigger3 = Life<LifeMax/2 && EnemyNear,MoveType != I && Random<(AILevel*100)/6
 value = Cond(Random >= 500 && Var(44),501300,1400)
 
 [State -1, Special 2: Counter]
@@ -327,8 +352,10 @@ triggerall = ailevel > 0
 triggerall = ctrl
 triggerall= enemynear,statetype != L
 triggerall= enemynear,pos y>= -const(size.height)*1.6
-trigger1 = random < ((ailevel * 100)*enemy, gethitvar(hitcount)*50)/3
-trigger2 = random < (ailevel * 90+enemy, gethitvar(hitcount)*5)/4
+trigger1 = EnemyNear,MoveType = H && P2BodyDist x = [-170,170]
+trigger1 = random < (ailevel * 100)/3
+trigger2 = NumTarget > 0 && MoveHit && P2BodyDist x = [-200,200]
+trigger2 = random < (ailevel * 100)/2
 value = Cond(Random >= 500 && Var(44),503000,3000)
 
 [state 0]
