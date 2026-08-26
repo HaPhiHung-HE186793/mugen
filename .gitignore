@@ -48,5 +48,37 @@ _local_backups/
 # Character packs and fonts are third-party content and are too large/noisy
 # for the baseline. Before editing a character text file, add a narrow
 # exception here and commit that original file first.
-chars/
+# Ignore every character by default, then allow only the original text files
+# for characters intentionally maintained in this repository.
+chars/*
+!chars/Capsule Corp Goku/
+chars/Capsule Corp Goku/*
+!chars/Capsule Corp Goku/Capsule Corp Goku.def
+!chars/Capsule Corp Goku/Capsule Corp Goku.cmd
+!chars/Capsule Corp Goku/Capsule Corp Goku.cns
+!chars/Capsule Corp Goku/common1.cns
+!chars/Capsule Corp Goku/IA.cns
+!chars/Capsule Corp Goku/Dano MUI.cns
+!chars/Capsule Corp Goku/Old Goku.cns
+!chars/Capsule Corp Goku/Aaron Goku.cns
+!chars/Capsule Corp Goku/DR Goku.cns
+!chars/Capsule Corp Goku/FP SSJ Goku.cns
+!chars/Capsule Corp Goku/BBA Goku.cns
+!chars/Capsule Corp Goku/SSB Universal.cns
+!chars/VegetaKnewi/
+chars/VegetaKnewi/*
+!chars/VegetaKnewi/VegetaK.def
+!chars/VegetaKnewi/Vegeta.cmd
+!chars/VegetaKnewi/Vegeta.cns
+!chars/VegetaKnewi/common.cns
+!chars/VegetaKnewi/IA.cns
+!chars/VegetaKnewi/Skills.cns
+!chars/VegetaKnewi/Ultimate.cns
+!chars/VegetaKnewi/SS1 - SS2.cns
+!chars/VegetaKnewi/SSG.cns
+!chars/VegetaKnewi/SSB.cns
+!chars/VegetaKnewi/SSBE.cns
+!chars/VegetaKnewi/Ultra Ego.cns
+!chars/VegetaKnewi/Misc.cns
+!chars/VegetaKnewi/TNDVUE.cns
 font/
