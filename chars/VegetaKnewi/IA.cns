@@ -3,6 +3,38 @@
 ;===================================================================================
 [Statedef -2]
 
+; Smart AI layer: act on real openings before evaluating random attacks.
+[State Smart AI, Close Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A
+triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist x = [-45,45]
+triggerall = P2BodyDist y = [-45,45]
+trigger1 = Random < (AILevel * 115)
+value = 200 + Var(11)
+
+[State Smart AI, Anti Air]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A
+triggerall = EnemyNear,StateType = A && EnemyNear,MoveType != H
+triggerall = P2BodyDist x = [20,90]
+triggerall = P2BodyDist y < -25
+trigger1 = Random < (AILevel * 100)
+value = 280 + Var(11)
+
+[State Smart AI, Anti Air Approach]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && NumHelper(780) = 0
+triggerall = EnemyNear,StateType = A && EnemyNear,MoveType != H
+triggerall = P2BodyDist x = [90,260]
+triggerall = P2BodyDist y < -35
+triggerall = Power >= 200
+trigger1 = Random < (AILevel * 80)
+value = 750
+
 [state 0]
 type = lifeadd
 trigger1 = life <= 50
@@ -125,7 +157,7 @@ Value = 300+Var(11)
 
 [State 0,  Down + B]
 type = ChangeState
-triggerall = Cond(Var(2) = 7,(Enemy,Pos y = [15,-15]),statetype != A)
+triggerall = Cond(Var(2) = 7,(Enemy,Pos y = [-15,15]),statetype != A)
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
 triggerall = p2bodydist x < Cond((Var(2) = [5,6]),130,Cond(Var(2) = 7,9999,30)) && Cond(Var(2) = 1,(Enemy,Stateno != 5100 && Enemy,Stateno != 5101 && Enemy,Stateno != 5110) && Enemy,StateType != L,Ctrl)
@@ -196,9 +228,9 @@ Triggerall = AILevel > 0
 Triggerall = Ctrl
 Triggerall = Pos y >= 0
 Triggerall = EnemyNear,life > 0
-Triggerall = P2BodyDist x > 100 || Enemy,StateType = L
+Triggerall = P2BodyDist x > 240 || Enemy,StateType = L
 Triggerall = StateType != A
-Trigger1 = Random < (AILevel*100)/3
+Trigger1 = Random < (AILevel*100)/5
 Trigger1 = Enemy,Stateno != 5120 
 Value = 500
 
@@ -208,7 +240,7 @@ Triggerall = Var(2) < 4
 Triggerall = Time >= 12
 Triggerall = Stateno = 500
 Triggerall = AILevel > 0
-Trigger1 = ((P2BodyDist x < 100) && Enemy,StateType != L) || (Enemy,NumProj > 0)
+Trigger1 = ((P2BodyDist x < 180) && Enemy,StateType != L) || (Enemy,NumProj > 0)
 Trigger2 = Power >= PowerMax
 Trigger3 = Enemy,PrevStateno = 500
 Trigger4 = Enemy,MoveType = A 
