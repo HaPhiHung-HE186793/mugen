@@ -131,4 +131,13 @@ chars/Broly (DBS)/-/*
 !chars/Broly (DBS)/-/Broly (DBS).cmd
 !chars/Broly (DBS)/-/Broly (DBS).cns
 !chars/Broly (DBS)/-/common1.cns
+!chars/Jiren 2 new/
+chars/Jiren 2 new/*
+!chars/Jiren 2 new/Jiren.def
+!chars/Jiren 2 new/Jiren.cmd
+!chars/Jiren 2 new/Jiren.cns
+!chars/Jiren 2 new/common1.cns
+!chars/Jiren 2 new/IA.cns
+!chars/Jiren 2 new/Especiales.cns
+!chars/Jiren 2 new/Supers.cns
 font/
