@@ -661,6 +661,20 @@ trigger2 = AIlevel && (p2bodydist Y < 20) && var(32)=2 && statetype != A && rand
 
 [Statedef -2]
 
+; Smart AI: spend meter to escape a sustained ground combo.
+; This deliberately uses Broly's existing defensive state (1600), which
+; already costs 500 power, instead of granting free armor or invincibility.
+[State Smart AI, Powered Corner Combo Break]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = MoveType = H && StateType != A
+triggerall = StateNo = [5000,5011]
+triggerall = GetHitVar(HitCount) >= 4 && Power >= 1000
+trigger1 = BackEdgeBodyDist < 70 && Random < (AILevel * 100) / 8
+trigger2 = Life < LifeMax / 2 && Random < (AILevel * 100) / 12
+value = 1600
+ignorehitpause = 1
+
 [State 0, PowerAdd]
 type = PowerAdd
 triggerall = !Var(8)
