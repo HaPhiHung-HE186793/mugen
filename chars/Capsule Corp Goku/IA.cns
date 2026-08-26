@@ -5,6 +5,28 @@
 ; Movesets Added By Your Love Kuro <3: Goku Full 2022, Goku DR, FP24 SSJ Goku, Goku PSK (Some), Muiku, Goku SSJ Blue Universal, Old Goku [Iso]
 ; Revamped AI By Your Love, Kuro <3
 
+; Smart AI layer: prioritize confirmed openings over random neutral actions.
+[State Smart AI, Close Punish]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && !Var(2)
+triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist x = [-45,45]
+triggerall = P2BodyDist y = [-45,45]
+trigger1 = Random < (AILevel * 115)
+value = Cond(Random >= 500,Cond(Var(27),200,50200),Cond(Random >= 500,40200,70200))
+
+[State Smart AI, Anti Air Approach]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Var(2) != 9
+triggerall = EnemyNear,StateType = A && EnemyNear,MoveType != H
+triggerall = P2BodyDist x = [70,260]
+triggerall = P2BodyDist y < -35
+triggerall = Power >= 200
+trigger1 = Random < (AILevel * 85)
+value = Cond(Random >= 500,70650,Cond((Var(2) = [1,2]),60750,Cond(Var(2) = 5,77750,650)))
+
 [state 0]
 type = lifeadd
 trigger1 = life <= 50
@@ -240,25 +262,26 @@ Value = Cond(Pos Y < 0,701580,Cond(Power >= 2000 && Random >= 750,701600,701500)
 [State 0, Special 11: Kaioken]
 Type = ChangeState
 Triggerall = AILevel > 0 && RoundState = 2
-Triggerall = P2BodyDist x >= 60 || P2BodyDist x <= 60
+Triggerall = P2BodyDist x >= 140 || EnemyNear,StateType = L
 Triggerall = !NumHelper(701260)
 Value = 501220
 Triggerall = !Var(2)
 Triggerall = StateType != A
 Triggerall = Life <= LifeMax/1.3
-Trigger1 = Random < (AILevel*100)/2
+Trigger1 = Random < (AILevel*100)/6
 Triggerall = Ctrl
 
 [State 0, Special 12: Spirit Bomb]
 Type = ChangeState
 Triggerall = !NumHelper(13250)
-Triggerall = Power >= 100
+Triggerall = Power >= 2000
 Triggerall = AILevel > 0 && RoundState = 2
 Triggerall = ctrl
 Triggerall = !Var(2)
 Triggerall = StateType != A
-Triggerall = P2BodyDist x >= 100 
-Trigger1 = Random < (AILevel * 100)
+Triggerall = P2BodyDist x >= 180
+Triggerall = EnemyNear,StateType = L || EnemyNear,MoveType = H || P2BodyDist x >= 280
+Trigger1 = Random < (AILevel * 100)/8
 Value = 703000
 
 [State 0, Ultimate 1: Kaioken Kamehameha]
