@@ -81,4 +81,16 @@ chars/VegetaKnewi/*
 !chars/VegetaKnewi/Ultra Ego.cns
 !chars/VegetaKnewi/Misc.cns
 !chars/VegetaKnewi/TNDVUE.cns
+!chars/HitK/
+chars/HitK/*
+!chars/HitK/HitK.def
+!chars/HitK/Hitto(DBFZ).cmd
+!chars/HitK/HitK.cns
+!chars/HitK/common1.cns
+!chars/HitK/IA.cns
+!chars/HitK/S.Skills.cns
+!chars/HitK/Specials.cns
+!chars/HitK/Supers.cns
+!chars/HitK/Misc.cns
+!chars/HitK/TP.cns
 font/
