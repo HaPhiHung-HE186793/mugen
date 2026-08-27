@@ -70,6 +70,7 @@ Value = Cond(Pos Y >= 0,70,115)
 [State 0, Guard]
 type = ChangeState
 Triggerall = !Var(2)
+Triggerall = Random < (AILevel * 18)
 Triggerall = Enemy,HitDefAttr != SCA,NT,ST,HT
 Triggerall = Enemy,MoveType = A
 Triggerall = Enemy,StateType != L
@@ -85,6 +86,7 @@ value = cond(statetype = A,132,130)
 [State 0, Guard]
 type = ChangeState
 Triggerall = Var(2)
+triggerall = Random < (AILevel * 18)
 triggerall = stateno != [120,155]
 triggerall = ailevel > 0 && roundstate = 2 && (numenemy) 
 triggerall = (enemynear,hitdefattr = SCA,AT) 
@@ -1337,7 +1339,9 @@ Value = Cond(Pos Y >= 0,60,110)
 ; Super Armor
 ;-------------------------------------------------------------------------------
 [State 0, NotHitBy]
-Type = NotHitBy
+; Disabled: this helper made Vegeta attack through incoming normals/projectiles.
+; Real clashes are still handled by the dedicated clash helper below.
+Type = Null
 Trigger1 = NumHelper(980)
 Value = ,NA,NP,NT
 Time = 1
@@ -1448,7 +1452,9 @@ ownpal = 0
 supermovetime = 0
 
 [State 0, NotHitBy]
-type = NotHitBy
+; Disabled: the clash detector must not grant full-body invulnerability while
+; only one fighter is attacking. Equal attacks can still cancel via state 12000.
+type = Null
 trigger1 = helper(12000), stateno != 12000
 value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
 time = 1
