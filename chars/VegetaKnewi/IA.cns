@@ -75,7 +75,10 @@ Triggerall = Enemy,HitDefAttr != SCA,NT,ST,HT
 Triggerall = Enemy,MoveType = A
 Triggerall = Enemy,StateType != L
 Triggerall = (Enemy,Stateno != 5100 && Enemy,Stateno != 5101 && Enemy,Stateno != 5110)
-triggerall = (ailevel > 0) && (roundstate = 2) && (Cond(Stateno = 500 || Stateno = 501 || Stateno = 60 || Stateno = 61 || Stateno = 65 || Stateno = 66 || Stateno = 70 || Stateno = 80 || Stateno = 450 || Stateno = 650,!Ctrl,Ctrl))
+; Guard only after the previous action has genuinely returned control. The old
+; condition allowed several movement/attack states to cancel directly into
+; guard, making Vegeta appear to attack and block at the same time.
+triggerall = (ailevel > 0) && (roundstate = 2) && Ctrl
 triggerall = (p2movetype = A) || (enemy,numproj > 0)
 Trigger1 = (P2BodyDist x < 60) && (P2MoveType = A)
 Trigger2 = ((P2BodyDist x < 60) && (P2Stateno = [200,260])) || ((P2BodyDist x < 60) && (P2Stateno = [300,360])) ||  ((P2BodyDist x > 20 && P2BodyDist x < 60) && (P2Stateno = [400,450])) || ((P2BodyDist x < 60) && (P2Stateno = [600,650]))
@@ -1211,9 +1214,9 @@ IgnoreHitPause = 1
 
 [State 0, NotHitBy]
 type = NotHitBy
-; Keep only a short cinematic/startup guard. Previously these entire attack
-; ranges were untargetable, so Vegeta could deal damage without being interrupted.
-triggerall = Time <= 6
+; Keep only three frames of cinematic/startup protection. This prevents an
+; immediate spawn-frame interruption but leaves the actual attack punishable.
+triggerall = Time <= 3
 trigger1 = Stateno = [1000,4000]
 trigger2 = Stateno = [25000,25700]
 trigger3 = Stateno = [27000,27700]
