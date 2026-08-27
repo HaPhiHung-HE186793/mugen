@@ -778,23 +778,15 @@ trigger1 = Var(44) > 0
 var(44) = -1
 ignorehitpause = 1
 
-; Combo damage recovery. Track Life directly instead of relying on
-; GetHitVar(Damage/HitCount), because Helper and custom-state attacks may lower
-; Broly's life without updating those GetHitVar values. Var(45) stores life
-; before the damage string, Var(46) marks an active string, Var(51) counts calm
-; ticks, and Var(52) stores life from the previous tick.
-[State Adaptive Recovery, Remember Pre-Combo Life]
+; Combo damage recovery. Track raw damage directly so the LifeMax/4 heal from
+; either transformation cannot erase damage already suffered in the string.
+; Var(45) accumulates damage, Var(46) marks an active string, Var(51) counts
+; damage-free ticks, and Var(52) stores life from the previous tick.
+[State Adaptive Recovery, Begin Damage Total]
 type = VarSet
 triggerall = RoundState = 2 && Alive && Var(46) = 0
 trigger1 = Life < Var(52)
-var(45) = Var(52)
-ignorehitpause = 1
-
-[State Adaptive Recovery, Begin Combo Tracking]
-type = VarSet
-triggerall = RoundState = 2 && Alive && Var(46) = 0
-trigger1 = Life < Var(52)
-var(46) = 1
+var(45) = Var(52) - Life
 ignorehitpause = 1
 
 [State Adaptive Recovery, Keep Safe Life Baseline]
@@ -804,12 +796,32 @@ trigger1 = Life >= Var(52)
 var(52) = Life
 ignorehitpause = 1
 
+[State Adaptive Recovery, Accumulate More Damage]
+type = VarAdd
+triggerall = Var(46) = 1
+trigger1 = Life < Var(52)
+var(45) = Var(52) - Life
+ignorehitpause = 1
+
+[State Adaptive Recovery, Begin Combo Tracking]
+type = VarSet
+triggerall = RoundState = 2 && Alive && Var(46) = 0
+trigger1 = Life < Var(52)
+var(46) = 1
+ignorehitpause = 1
+
 [State Adaptive Recovery, Damage Extends Combo]
 type = VarSet
 triggerall = Var(46) = 1
-trigger1 = MoveType = H
-trigger2 = Life < Var(52)
+trigger1 = Life < Var(52)
 var(51) = 0
+ignorehitpause = 1
+
+[State Adaptive Recovery, Confirm Combo End]
+type = VarAdd
+triggerall = Var(46) = 1 && Alive && Var(51) < 15
+trigger1 = Life >= Var(52)
+var(51) = 1
 ignorehitpause = 1
 
 [State Adaptive Recovery, Remember Current Life]
@@ -819,18 +831,11 @@ trigger1 = 1
 var(52) = Life
 ignorehitpause = 1
 
-[State Adaptive Recovery, Confirm Combo End]
-type = VarAdd
-triggerall = Var(46) = 1 && Alive && MoveType != H && Var(51) < 30
-trigger1 = 1
-var(51) = 1
-ignorehitpause = 1
-
 ; A short green pulse makes the recovery readable without pausing or zooming.
 [State Adaptive Recovery, Recovery Effect]
 type = PalFX
-triggerall = Var(46) = 1 && Var(51) >= 30 && Alive
-trigger1 = Var(45) - Life >= LifeMax / 5
+triggerall = Var(46) = 1 && Var(51) >= 15 && Alive
+trigger1 = Var(45) >= LifeMax / 10
 time = 20
 add = 0,48,0
 mul = 256,256,256
@@ -839,16 +844,16 @@ ignorehitpause = 1
 
 [State Adaptive Recovery, Restore Half Combo Damage]
 type = LifeAdd
-triggerall = Var(46) = 1 && Var(51) >= 30 && Alive
-trigger1 = Var(45) - Life >= LifeMax / 5
-value = (Var(45) - Life) / 2
+triggerall = Var(46) = 1 && Var(51) >= 15 && Alive
+trigger1 = Var(45) >= LifeMax / 10
+value = Var(45) / 2
 kill = 0
 absolute = 1
 ignorehitpause = 1
 
 [State Adaptive Recovery, Finish Combo Tracking]
 type = VarSet
-triggerall = Var(46) = 1 && Var(51) >= 30
+triggerall = Var(46) = 1 && Var(51) >= 15
 trigger1 = 1
 var(46) = 0
 ignorehitpause = 1
@@ -863,7 +868,7 @@ ignorehitpause = 1
 [State Adaptive Recovery, Reset Between Rounds]
 type = VarSet
 trigger1 = RoundState != 2
-var(45) = Life
+var(45) = 0
 ignorehitpause = 1
 
 [State Adaptive Recovery, Clear Tracking Between Rounds]
@@ -921,6 +926,18 @@ trigger2 = stateno = 1600
 trigger3 = stateno = 1200
 trigger4 = stateno = 3000
 value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+
+; Legendary form has eight frames of attack-startup armor. Broly can commit to
+; a heavy swing without being interrupted immediately, but remains punishable
+; after startup instead of becoming invulnerable for the whole move.
+[State Legendary Form, Attack Startup Armor]
+type = NotHitBy
+triggerall = Var(8) = 2 && MoveType = A && Time <= 8
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 1
+ignorehitpause = 1
+
 [State 0, DefenceMulSet]
 type = DefenceMulSet
 trigger1 =Var(8) = 1
