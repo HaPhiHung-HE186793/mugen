@@ -3,6 +3,30 @@
 #===============================================================================
 [StateDef -4]
 
+# A guarded native Projectile has already been countered successfully. Remove
+# the owner's remaining native projectiles so a malformed beam/disc cannot keep
+# draining guard life forever.
+ignoreHitPause if !isHelper && teamSide != 0 && roundState = 2 && projGuarded = 1 {
+	removeProj{}
+}
+
+# Projectile-like Helpers do not react to removeProj. Latch their first guarded
+# contact and give hit pause / guard sparks a short time to finish before the
+# attacking helper is destroyed. Non-attacking aura/controller helpers remain
+# untouched.
+ignoreHitPause if isHelper && teamSide != 0 {
+	if roundState = 2 && moveType = A && moveGuarded
+		&& map(_calliso_guardedHelperTimer) = 0 {
+		map(_calliso_guardedHelperTimer) := 1
+	}
+	if map(_calliso_guardedHelperTimer) > 0 {
+		mapAdd{map: "_calliso_guardedHelperTimer"; value: 1}
+	}
+	if map(_calliso_guardedHelperTimer) >= 16 {
+		destroySelf{}
+	}
+}
+
 # Universal ring-out / stuck-state watchdog. Some edited characters put their
 # target in an invulnerable custom state, lose the target, or loop an attack
 # forever after a missing animation / unreachable exit trigger. This remains
