@@ -163,6 +163,43 @@ color = 256
 ignorehitpause = 1
 supermovetime = 999
 
+; Smart neutral layer shared by every form. It reacts to pressure before the
+; older random attack table, allowing base and middle forms to survive fairly.
+[State Smart AI, Punish Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A
+triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist X = [-45,45]
+trigger1 = Random < (AILevel * 90)
+value = 300
+
+[State Smart AI, Threat Guard]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl
+triggerall = EnemyNear,MoveType = A || EnemyNear,NumProj > 0
+triggerall = P2BodyDist X < 140 || EnemyNear,NumProj > 0
+trigger1 = Random < (AILevel * 105)
+value = ifelse(StateType = A,132,130)
+
+[State Smart AI, Ground Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > 0
+triggerall = Pos Y >= Const(movement.air.gethit.groundrecover.ground.threshold)
+trigger1 = Random < (AILevel * 105)
+value = 5200
+ignorehitpause = 1
+
+[State Smart AI, Air Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > Const(movement.air.gethit.airrecover.threshold)
+trigger1 = Random < (AILevel * 105)
+value = 5210
+ignorehitpause = 1
+
 [State 0, Forwards]
 Type = ChangeState
 Trigger1 = AILevel
@@ -224,8 +261,8 @@ Triggerall = p2statetype != L
 TriggerAll = P2BodyDist X <= 20
 TriggerAll = EnemyNear, Pos Y >= -Const(Size.Height)
 Trigger1 = Random < (AILevel * 100)
-Trigger2 = EnemyNear, StateType != L
-Trigger2 = Random < (AILevel * 300) *2
+Trigger2 = EnemyNear, MoveType = H
+Trigger2 = Random < (AILevel * 75)
 Value=200
 
 [State 0, B]
@@ -274,7 +311,7 @@ triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
 triggerall = p2bodydist x > 100
-trigger1 = random < (ailevel * 200)
+trigger1 = random < (ailevel * 70)
 value = 400
 
 
