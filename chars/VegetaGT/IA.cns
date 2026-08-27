@@ -79,6 +79,15 @@ triggerall = P2BodyDist X = [35,110]
 trigger1 = Random < (AILevel * 85)
 value = 29300
 
+[State Smart AI, SS5 Ego Counter]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Var(2) = 3 && Var(59) = 1
+triggerall = Power >= 1000 && EnemyNear,MoveType = A
+triggerall = P2BodyDist X < 120
+trigger1 = Random < (AILevel * 95)
+value = 29300
+
 [State Smart AI, Ground Recovery]
 type = ChangeState
 triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
@@ -907,6 +916,12 @@ trigger1 = RoundState < 2
 v = 58
 value = 0
 
+[State -3, Reset - SS5]
+type = VarSet
+trigger1 = RoundState < 2
+v = 59
+value = 0
+
 [State -3, Auto SS4 Limit Breaker]
 type = ChangeState
 triggerall = RoundState = 2
@@ -930,7 +945,40 @@ ignorehitpause = 1
 
 [State -3, SS4 Limit Breaker Power]
 type = PowerAdd
-trigger1 = Var(2) = 3 && Var(58) = 1 && GameTime%2 = 0
+trigger1 = Var(2) = 3 && Var(58) = 1 && Var(59) = 0 && GameTime%2 = 0
+value = 1
+
+[State -3, Auto SS5 - Critical]
+type = ChangeState
+triggerall = RoundState = 2
+triggerall = Var(2) = 3 && Var(58) = 1 && Var(59) = 0
+triggerall = Life > 0 && Power >= 1500
+triggerall = StateType != A && Ctrl
+trigger1 = Life <= LifeMax * 0.15
+value = 903
+
+[State -3, Auto SS5 - Ultra Ego Response]
+type = ChangeState
+triggerall = RoundState = 2
+triggerall = Var(2) = 3 && Var(58) = 1 && Var(59) = 0
+triggerall = Life > 0 && Life <= LifeMax * 0.45 && Power >= 2000
+triggerall = StateType != A && Ctrl
+trigger1 = EnemyNear,Name = "Vegeta ALL FORMS [Kuro]" && EnemyNear,Var(2) = 7
+value = 903
+
+[State -3, SS5 PalFX]
+type = PalFX
+trigger1 = Var(2) = 3 && Var(59) = 1
+time = 1
+add = 45,20,25
+mul = 315,245,255
+sinadd = 25,10,20,18
+color = 220
+ignorehitpause = 1
+
+[State -3, SS5 Power]
+type = PowerAdd
+trigger1 = Var(2) = 3 && Var(59) = 1
 value = 1
 
 [State -3, VarSet - SS4]
@@ -976,9 +1024,14 @@ fv = 2
 value = .3
 [State 0, VarSet]
 type = VarSet
-trigger1 = var(2) = 3 && var(58) = 1 ; SS4 Limit Breaker
+trigger1 = var(2) = 3 && var(58) = 1 && var(59) = 0 ; SS4 Limit Breaker
 fv = 2
 value = .45
+[State 0, VarSet]
+type = VarSet
+trigger1 = var(2) = 3 && var(59) = 1 ; SS5
+fv = 2
+value = .7
 ;-------------------------------------------------------------------------------
 ; Sonidos Comunes:
 ;-------------------------------------------------------------------------------

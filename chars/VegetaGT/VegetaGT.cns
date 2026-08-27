@@ -7394,6 +7394,106 @@ ctrl = 1
 ;===============================================================================
 ; SS4
 ;-------------------------------------------------------------------------------
+[Statedef 903]
+type    = S
+movetype= I
+physics = N
+juggle  = 0
+velset = 0,0
+ctrl = 0
+anim = 701
+sprpriority = 2
+
+[State 903, PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 903, SuperPause]
+type = SuperPause
+trigger1 = Time = 0
+time = 75
+movetime = 75
+anim = -1
+sound = -1
+darken = 1
+unhittable = 1
+
+[State 903, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+[State 903, EnvShake]
+type = EnvShake
+trigger1 = Time = 0
+time = 60
+ampl = -9
+freq = 100
+
+[State 903, Transformation PalFX]
+type = PalFX
+trigger1 = 1
+time = 2
+add = 65,30,35
+mul = 340,240,270
+sinadd = 40,15,30,12
+color = 220
+
+[State 903, Aura BG]
+type = Helper
+trigger1 = Time = 18
+name = "SS5 Aura BG"
+ID = 550
+stateno = 880
+pos = 0,0
+postype = p1
+ownpal = 1
+size.xscale = .45
+size.yscale = .5
+supermovetime = 999
+pausemovetime = 999
+
+[State 903, Aura]
+type = Helper
+trigger1 = Time = 18
+name = "SS5 Aura"
+ID = 550
+stateno = 881
+pos = 0,0
+postype = p1
+ownpal = 1
+size.xscale = .45
+size.yscale = .45
+supermovetime = 999
+pausemovetime = 999
+
+[State 903, Aura Wave]
+type = Helper
+trigger1 = Time = 55
+name = "SS5 Aura Wave"
+ID = 570
+stateno = 570
+postype = p1
+ownpal = 1
+size.xscale = 1.25
+size.yscale = 1.25
+supermovetime = 999
+pausemovetime = 999
+
+[State 903, Activate SS5]
+type = VarSet
+trigger1 = Time = 55
+v = 59
+value = 1
+
+[State 903, End]
+type = ChangeState
+trigger1 = Time >= 110
+value = 0
+ctrl = 1
+
 [Statedef 902]
 type    = S
 movetype= I
