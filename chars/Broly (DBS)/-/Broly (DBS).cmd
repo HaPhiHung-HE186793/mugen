@@ -778,6 +778,91 @@ trigger1 = Var(44) > 0
 var(44) = -1
 ignorehitpause = 1
 
+; Combo damage recovery. Var(45) stores Broly's life immediately before the
+; first hit, Var(46) marks an active damage string, and Var(51) confirms that
+; thirty ticks have passed without another hit before the string is settled.
+[State Adaptive Recovery, Remember Pre-Combo Life]
+type = VarSet
+triggerall = RoundState = 2 && Alive && Var(46) = 0
+triggerall = MoveType = H && GetHitVar(HitCount) > 0
+trigger1 = 1
+var(45) = ifelse(Life + GetHitVar(Damage) > LifeMax, LifeMax, Life + GetHitVar(Damage))
+ignorehitpause = 1
+
+[State Adaptive Recovery, Begin Combo Tracking]
+type = VarSet
+triggerall = RoundState = 2 && Alive && Var(46) = 0
+triggerall = MoveType = H && GetHitVar(HitCount) > 0
+trigger1 = 1
+var(46) = 1
+ignorehitpause = 1
+
+[State Adaptive Recovery, Hit Extends Combo]
+type = VarSet
+triggerall = Var(46) = 1
+trigger1 = MoveType = H
+var(51) = 0
+ignorehitpause = 1
+
+[State Adaptive Recovery, Confirm Combo End]
+type = VarAdd
+triggerall = Var(46) = 1 && Alive && MoveType != H && Var(51) < 30
+trigger1 = 1
+var(51) = 1
+ignorehitpause = 1
+
+; A short green pulse makes the recovery readable without pausing or zooming.
+[State Adaptive Recovery, Recovery Effect]
+type = PalFX
+triggerall = Var(46) = 1 && Var(51) >= 30 && Alive
+trigger1 = Var(45) - Life >= LifeMax / 5
+time = 20
+add = 0,48,0
+mul = 256,256,256
+color = 256
+ignorehitpause = 1
+
+[State Adaptive Recovery, Restore Half Combo Damage]
+type = LifeAdd
+triggerall = Var(46) = 1 && Var(51) >= 30 && Alive
+trigger1 = Var(45) - Life >= LifeMax / 5
+value = (Var(45) - Life) / 2
+kill = 0
+absolute = 1
+ignorehitpause = 1
+
+[State Adaptive Recovery, Finish Combo Tracking]
+type = VarSet
+triggerall = Var(46) = 1 && Var(51) >= 30
+trigger1 = 1
+var(46) = 0
+ignorehitpause = 1
+
+[State Adaptive Recovery, Reset Combo End Timer]
+type = VarSet
+triggerall = Var(46) = 0
+trigger1 = 1
+var(51) = 0
+ignorehitpause = 1
+
+[State Adaptive Recovery, Reset Between Rounds]
+type = VarSet
+trigger1 = RoundState != 2
+var(45) = 0
+ignorehitpause = 1
+
+[State Adaptive Recovery, Clear Tracking Between Rounds]
+type = VarSet
+trigger1 = RoundState != 2
+var(46) = 0
+ignorehitpause = 1
+
+[State Adaptive Recovery, Clear Timer Between Rounds]
+type = VarSet
+trigger1 = RoundState != 2
+var(51) = 0
+ignorehitpause = 1
+
 ; Use Broly's existing legal recovery states automatically at high AI levels.
 [State Smart AI, Ground Recovery]
 type = ChangeState
