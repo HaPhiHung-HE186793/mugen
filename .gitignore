@@ -147,4 +147,7 @@ chars/Gohan/*
 chars/VegetaGT/*
 !chars/VegetaGT/VegetaGT.cns
 !chars/VegetaGT/IA.cns
+!chars/Xeno_Goku/
+chars/Xeno_Goku/*
+!chars/Xeno_Goku/IA.cns
 font/
