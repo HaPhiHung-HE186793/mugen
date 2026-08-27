@@ -856,6 +856,38 @@ value = 0
 ;===============================================================================
 ; SS4:
 ;-------------------------------------------------------------------------------
+[State -3, Reset - SS4 Limit Breaker]
+type = VarSet
+trigger1 = RoundState < 2
+v = 58
+value = 0
+
+[State -3, Auto SS4 Limit Breaker]
+type = ChangeState
+triggerall = RoundState = 2
+triggerall = Var(2) = 3
+triggerall = Var(58) = 0
+triggerall = Life > 0
+triggerall = Life <= LifeMax * 0.30
+triggerall = StateType != A
+trigger1 = Ctrl
+value = 902
+
+[State -3, SS4 Limit Breaker PalFX]
+type = PalFX
+trigger1 = Var(2) = 3 && Var(58) = 1
+time = 1
+add = 35,-20,25
+mul = 300,190,260
+sinadd = 18,0,15,20
+color = 256
+ignorehitpause = 1
+
+[State -3, SS4 Limit Breaker Power]
+type = PowerAdd
+trigger1 = Var(2) = 3 && Var(58) = 1 && GameTime%2 = 0
+value = 1
+
 [State -3, VarSet - SS4]
 type = VarSet
 trigger1 = numhelper(990) = 1
@@ -894,9 +926,14 @@ fv = 2
 value = .2
 [State 0, VarSet]
 type = VarSet
-trigger1 = var(2) = 3 ; SS4
+trigger1 = var(2) = 3 && var(58) = 0 ; SS4
 fv = 2
 value = .3
+[State 0, VarSet]
+type = VarSet
+trigger1 = var(2) = 3 && var(58) = 1 ; SS4 Limit Breaker
+fv = 2
+value = .45
 ;-------------------------------------------------------------------------------
 ; Sonidos Comunes:
 ;-------------------------------------------------------------------------------

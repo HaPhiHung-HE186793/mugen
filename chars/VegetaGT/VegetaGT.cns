@@ -7394,6 +7394,104 @@ ctrl = 1
 ;===============================================================================
 ; SS4
 ;-------------------------------------------------------------------------------
+[Statedef 902]
+type    = S
+movetype= I
+physics = N
+juggle  = 0
+velset = 0,0
+ctrl = 0
+anim = 701
+sprpriority = 2
+
+[State 902, PosSet]
+type = PosSet
+trigger1 = Time = 0
+y = 0
+
+[State 902, SuperPause]
+type = SuperPause
+trigger1 = Time = 0
+time = 60
+movetime = 60
+anim = -1
+sound = -1
+darken = 1
+unhittable = 1
+
+[State 902, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+[State 902, EnvShake]
+type = EnvShake
+trigger1 = Time = 0
+time = 45
+ampl = -7
+freq = 90
+
+[State 902, Transformation PalFX]
+type = PalFX
+trigger1 = 1
+time = 2
+add = 50,-25,35
+mul = 320,175,280
+sinadd = 30,0,25,15
+color = 256
+
+[State 902, Aura BG]
+type = Helper
+trigger1 = Time = 15
+name = "SS4 Limit Breaker Aura BG"
+ID = 550
+stateno = 880
+pos = 0,0
+postype = p1
+ownpal = 1
+size.xscale = .35
+size.yscale = .4
+supermovetime = 999
+pausemovetime = 999
+
+[State 902, Aura]
+type = Helper
+trigger1 = Time = 15
+name = "SS4 Limit Breaker Aura"
+ID = 550
+stateno = 881
+pos = 0,0
+postype = p1
+ownpal = 1
+size.xscale = .35
+size.yscale = .35
+supermovetime = 999
+pausemovetime = 999
+
+[State 902, Aura Wave]
+type = Helper
+trigger1 = Time = 45
+name = "SS4 Limit Breaker Aura Wave"
+ID = 570
+stateno = 570
+postype = p1
+ownpal = 1
+supermovetime = 999
+pausemovetime = 999
+
+[State 902, Activate Limit Breaker]
+type = VarSet
+trigger1 = Time = 45
+v = 58
+value = 1
+
+[State 902, End]
+type = ChangeState
+trigger1 = Time >= 90
+value = 0
+ctrl = 1
+;-------------------------------------------------------------------------------
 [Statedef 901]
 type    = A
 movetype= I
