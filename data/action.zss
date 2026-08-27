@@ -13,7 +13,7 @@ ignoreHitPause if !isHelper && teamSide != 0 {
 		|| pos y < -const240p(360) || pos y > const240p(80);
 	let orphanedHitState = inCustomState && moveType = H && !ctrl
 		&& abs(vel x) < 0.01 && abs(vel y) < 0.01
-		&& player(stateOwnerPlayerNo),numTarget = 0;
+		&& enemyNear,numTarget = 0;
 	let activeFighter = teamMode != Tag || map(_iksys_tagActive) = 1;
 	if roundState = 2 && alive && $activeFighter && ($ringOut || $orphanedHitState) {
 		mapAdd{map: "_calliso_ringOutTimer"; value: 1}
