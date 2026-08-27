@@ -747,10 +747,53 @@ type = ChangeState
 triggerall = AILevel > 0 && RoundState = 2 && Alive
 triggerall = MoveType = H && StateType != A
 triggerall = StateNo = [5000,5011]
-triggerall = GetHitVar(HitCount) >= 4 && Power >= 1000
-trigger1 = BackEdgeBodyDist < 70 && Random < (AILevel * 100) / 8
-trigger2 = Life < LifeMax / 2 && Random < (AILevel * 100) / 12
+triggerall = GetHitVar(HitCount) >= 5 && Power >= 1000
+trigger1 = BackEdgeBodyDist < 70 && Random < (AILevel * 85)
+trigger2 = Life < LifeMax / 2 && Random < (AILevel * 65)
 value = 1600
+ignorehitpause = 1
+
+; Mixed attacks correctly bypass the repeated-StateNo armor above, but an
+; eight-hit air loop should not keep Broly suspended forever. This converts
+; the hit state into the character's normal recoverable fall once per cooldown.
+[State Smart AI, Arm Air Combo Escape]
+type = VarSet
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Var(44) = 0 && MoveType = H && StateType = A
+trigger1 = GetHitVar(HitCount) >= 8
+var(44) = 360
+ignorehitpause = 1
+
+[State Smart AI, Air Combo Escape]
+type = SelfState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Var(44) = 360 && MoveType = H && StateType = A
+trigger1 = GetHitVar(HitCount) >= 8
+value = 5050
+ignorehitpause = 1
+
+[State Smart AI, Air Combo Escape Cooldown]
+type = VarAdd
+trigger1 = Var(44) > 0
+var(44) = -1
+ignorehitpause = 1
+
+; Use Broly's existing legal recovery states automatically at high AI levels.
+[State Smart AI, Ground Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > 0
+triggerall = Pos Y >= Const(movement.air.gethit.groundrecover.ground.threshold)
+trigger1 = Random < (AILevel * 115)
+value = 5200
+ignorehitpause = 1
+
+[State Smart AI, Air Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > Const(movement.air.gethit.airrecover.threshold)
+trigger1 = Random < (AILevel * 115)
+value = 5210
 ignorehitpause = 1
 
 [State 0, PowerAdd]
