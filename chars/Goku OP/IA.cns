@@ -200,6 +200,16 @@ trigger1 = Random < (AILevel * 105)
 value = 5210
 ignorehitpause = 1
 
+; Blue Kaioken answers Blue Evolution directly, or activates when Blue Goku is
+; under equivalent high pressure. State 1200 is the character's native startup.
+[State Smart AI, Blue Kaioken Response]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(2) = 5 && Var(3) = 0 && Power >= 1500
+trigger1 = EnemyNear,Name = "Vegeta ALL FORMS [Kuro]" && EnemyNear,Var(2) >= 6
+trigger2 = Life < LifeMax * 0.65 && EnemyNear,Power >= 2500 && Random < (AILevel * 90)
+value = 1200
+
 [State 0, Forwards]
 Type = ChangeState
 Trigger1 = AILevel
