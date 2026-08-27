@@ -40,6 +40,62 @@ ignorehitpause = 1
 persistent = 1
 ;------------------------------------------
 
+; Smart AI layer shared by every form. Decisions here have priority over the
+; legacy random move table and do not modify attack or defence statistics.
+[State Smart AI, Punish Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A
+triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
+triggerall = P2BodyDist X = [-45,45]
+triggerall = P2BodyDist Y = [-45,45]
+trigger1 = Random < (AILevel * 90)
+value = ifelse(Var(2)=3,13200,ifelse(Var(2)=2,11200,ifelse(Var(2)=1,2200,200)))
+
+[State Smart AI, Anti Air]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A
+triggerall = EnemyNear,StateType = A && EnemyNear,MoveType != H
+triggerall = P2BodyDist X = [15,90]
+triggerall = P2BodyDist Y < -20
+trigger1 = Random < (AILevel * 75)
+value = ifelse(Var(2)=3,13300,ifelse(Var(2)=2,11300,ifelse(Var(2)=1,2300,300)))
+
+[State Smart AI, Threat Guard]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = EnemyNear,MoveType = A || EnemyNear,NumProj > 0
+triggerall = P2BodyDist X < 130 || EnemyNear,NumProj > 0
+trigger1 = Random < (AILevel * 105)
+value = ifelse(StateType = A,132,130)
+
+[State Smart AI, Limit Breaker Counter]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && Var(2) = 3 && Var(58) = 1
+triggerall = Power >= 1000 && EnemyNear,MoveType = A
+triggerall = P2BodyDist X = [35,110]
+trigger1 = Random < (AILevel * 85)
+value = 29300
+
+[State Smart AI, Ground Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > 0
+triggerall = Pos Y >= Const(movement.air.gethit.groundrecover.ground.threshold)
+trigger1 = Random < (AILevel * 105)
+value = 5200
+ignorehitpause = 1
+
+[State Smart AI, Air Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > Const(movement.air.gethit.airrecover.threshold)
+trigger1 = Random < (AILevel * 105)
+value = 5210
+ignorehitpause = 1
+
 [State 0, Forwards]
 Type = ChangeState
 Trigger1 = AILevel
@@ -71,17 +127,6 @@ triggerall = random <=100
 triggerall = (p2bodydist x < 50 && p2movetype = A) || (enemy,numproj > 0)
 trigger1 = random < (ailevel * 100)/2
 value = ifelse(statetype = A,132,130)
-
-[State 0, Guard]
-type = assertspecial
-trigger1 = ailevel > 0 && roundstate = 2
-flag = nostandguard
-flag2 = nocrouchguard
-flag3 = noairguard
-ignorehitpause = 1
-
-
-
 
 [State 0, SelfState]
 Type = SelfState
