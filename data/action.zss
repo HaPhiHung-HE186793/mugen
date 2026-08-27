@@ -3,6 +3,33 @@
 #===============================================================================
 [StateDef -4]
 
+# Universal ring-out / orphaned custom-state watchdog. Some edited characters
+# put their target in an invulnerable custom state and then lose the target,
+# leaving the victim outside the stage forever. This remains independent of
+# Default.Enable.Action so characters that disable normal action features are
+# still protected.
+ignoreHitPause if !isHelper && teamSide != 0 {
+	let ringOut = backEdgeDist < -const240p(80) || frontEdgeDist < -const240p(80)
+		|| pos y < -const240p(360) || pos y > const240p(80);
+	let orphanedHitState = inCustomState && moveType = H && !ctrl
+		&& abs(vel x) < 0.01 && abs(vel y) < 0.01
+		&& player(stateOwnerPlayerNo),numTarget = 0;
+	let activeFighter = teamMode != Tag || map(_iksys_tagActive) = 1;
+	if roundState = 2 && alive && $activeFighter && ($ringOut || $orphanedHitState) {
+		mapAdd{map: "_calliso_ringOutTimer"; value: 1}
+	} else {
+		map(_calliso_ringOutTimer) := 0;
+	}
+	if map(_calliso_ringOutTimer) >= 120 {
+		# Current camera centre expressed in the character's local coordinates.
+		posSet{x: pos x - screenPos x + const240p(160); y: 0}
+		velSet{x: 0; y: 0}
+		palFX{time: 20; add: 32, 32, 64; color: 192}
+		selfState{value: const(StateStand); ctrl: 1}
+		map(_calliso_ringOutTimer) := 0;
+	}
+}
+
 if !const(Default.Enable.Action) || isHelper || teamSide = 0 {
 	# Do nothing, global code disabled locally or executed by helper or stage
 } else ignoreHitPause if roundState >= 2 {
