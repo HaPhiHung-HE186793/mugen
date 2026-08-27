@@ -12786,6 +12786,12 @@ pos = 33,0
 time = 2
 ignorehitpause = 1
 
+; Safety release: malformed or incompatible targets must not leave this rush
+; looping forever. The normal route exits long before this timeout.
+[State 0, TargetDrop]
+type = TargetDrop
+trigger1 = time >= 180
+
 
 [State 200, 1]
 type = HitDef
@@ -12902,8 +12908,10 @@ RemapPal = 7500,6
 
 [State 0, ChangeState]
 type = ChangeState
-trigger1 = Cond(movehit,animelemtime(7) = 2,!animtime)
-value = Cond(movehit,1820,50)
+trigger1 = !animtime
+trigger2 = movehit && animelemtime(7) >= 1
+trigger3 = time >= 180
+value = Cond(time >= 180,50,Cond(movehit,1820,50))
 ctrl = 1
 
 [Statedef 1820]

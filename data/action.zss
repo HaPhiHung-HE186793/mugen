@@ -3,24 +3,34 @@
 #===============================================================================
 [StateDef -4]
 
-# Universal ring-out / orphaned custom-state watchdog. Some edited characters
-# put their target in an invulnerable custom state and then lose the target,
-# leaving the victim outside the stage forever. This remains independent of
-# Default.Enable.Action so characters that disable normal action features are
-# still protected.
+# Universal ring-out / stuck-state watchdog. Some edited characters put their
+# target in an invulnerable custom state, lose the target, or loop an attack
+# forever after a missing animation / unreachable exit trigger. This remains
+# independent of Default.Enable.Action so characters that disable normal
+# action features are still protected.
 ignoreHitPause if !isHelper && teamSide != 0 {
 	let ringOut = backEdgeDist < -const240p(80) || frontEdgeDist < -const240p(80)
 		|| pos y < -const240p(360) || pos y > const240p(80);
 	let orphanedHitState = inCustomState && moveType = H && !ctrl
 		&& abs(vel x) < 0.01 && abs(vel y) < 0.01
 		&& enemyNear,numTarget = 0;
+	# Ten seconds is deliberately conservative: normal attacks and guard strings
+	# finish well before this, while long transformations (MoveType = I) remain
+	# untouched. moveContact also covers an attack repeatedly hitting guard.
+	let staleLockedState = time >= 480 && !ctrl && (
+		(inCustomState && moveType = H)
+		|| (moveType = A && (moveContact || numTarget > 0))
+	);
 	let activeFighter = teamMode != Tag || map(_iksys_tagActive) = 1;
-	if roundState = 2 && alive && $activeFighter && ($ringOut || $orphanedHitState) {
+	if roundState = 2 && alive && $activeFighter
+		&& ($ringOut || $orphanedHitState || $staleLockedState) {
 		mapAdd{map: "_calliso_ringOutTimer"; value: 1}
 	} else {
 		map(_calliso_ringOutTimer) := 0;
 	}
 	if map(_calliso_ringOutTimer) >= 120 {
+		# Release any victim owned by a looping attacker before restoring control.
+		targetDrop{}
 		# Current camera centre expressed in the character's local coordinates.
 		posSet{x: pos x - screenPos x + const240p(160); y: 0}
 		velSet{x: 0; y: 0}
