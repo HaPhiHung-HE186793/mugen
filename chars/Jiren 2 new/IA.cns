@@ -198,15 +198,6 @@ facing = 1
 keyctrl = 0
 ownpal = 1
 
-[State -2]
-Type=Selfstate
-Triggerall=var(45)!=Gametime && alive
-trigger1 = random <= 5 && var(3) = 0 
-trigger2 = random <= 10&& var(3) = 1
-trigger3 = random <= 30&& var(3) = 2
-trigger4 = random <= 60&& var(3) = 3
-value= 19923
-
 [State 0, RemapPal]
 type = RemapPal
 trigger1 = palno = [1,5]
@@ -639,8 +630,8 @@ ignorehitpause = 1
 
 [State 0, Kaioken Palfx]
 type = PalFX
-trigger1 = helper(1801),gametime%40 = 0
 trigger1 = numhelper(1801) > 0
+trigger1 = helper(1801),gametime%40 = 0
 time = 40
 add = 100,50,50
 mul = 215,200,200
