@@ -1892,6 +1892,14 @@ triggerall = time >= 18
 trigger1 = command != "hold_s"
 trigger2 = power = 3000
 value = 501
+
+[State 500, AI Charge End]
+type = ChangeState
+triggerall = AILevel > 0 && Time >= 20
+trigger1 = Power >= 2800
+trigger2 = P2BodyDist X < 150
+trigger3 = EnemyNear,MoveType = A || EnemyNear,NumProj > 0
+value = 501
 ;-------------------------------------------------------------------------------
 ; Power Charge - End
 [Statedef 501]

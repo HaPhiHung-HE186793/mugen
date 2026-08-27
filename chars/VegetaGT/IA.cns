@@ -62,6 +62,14 @@ triggerall = P2BodyDist Y < -20
 trigger1 = Random < (AILevel * 75)
 value = ifelse(Var(2)=3,13300,ifelse(Var(2)=2,11300,ifelse(Var(2)=1,2300,300)))
 
+[State Smart AI, Tactical Retreat]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Ctrl && StateType != A && BackEdgeBodyDist > 55
+triggerall = EnemyNear,MoveType = A && P2BodyDist X = [40,115]
+trigger1 = Random < (AILevel * 55)
+value = 70
+
 [State Smart AI, Threat Guard]
 type = ChangeState
 triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
@@ -114,10 +122,19 @@ Trigger1 = StateNO != 100
 Trigger1 = StateNO != 102
 Trigger1 = StateNO != 105
 Trigger1 = StateNO != 106
-Trigger1 = P2BodyDist X >= 40
-Trigger1 = EnemyNear,MoveType != A || !EnemyNear,NumProj
-Trigger1 = Random < (AILevel * 300)
+Trigger1 = P2BodyDist X >= 140
+Trigger1 = EnemyNear,MoveType != A && EnemyNear,NumProj = 0
+Trigger1 = Random < (AILevel * 55)
 Value = 60
+
+[State Smart AI, Safe Power Charge]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Power < 2500
+triggerall = P2BodyDist X > 200
+triggerall = EnemyNear,MoveType != A && EnemyNear,NumProj = 0
+trigger1 = Random < (AILevel * 40)
+value = 500
 
 [State 0, Run Atras]
 type = ChangeState
@@ -878,7 +895,12 @@ value = 1+fvar(2)+fvar(3)
 [State 0, DefenceMulSet]
 type = DefenceMulSet
 trigger1 = 1
-value = 1-fvar(2)
+value = 1-(fvar(2)*.7)
+
+[State Veteran, Passive Power Recovery]
+type = PowerAdd
+trigger1 = AILevel > 0 && RoundState = 2 && Alive && GameTime%8 = 0
+value = ifelse(var(2)=0,1,2)
 ;===============================================================================
 ; SS1:
 ;-------------------------------------------------------------------------------
@@ -1009,24 +1031,29 @@ value = .5
 
 [State 0, VarSet]
 type = VarSet
-trigger1 = var(2) = 1 ; SS1
+trigger1 = var(2) = 0 ; Base
 fv = 2
 value = .1
 [State 0, VarSet]
 type = VarSet
-trigger1 = var(2) = 2 ; SS2
+trigger1 = var(2) = 1 ; SS1
 fv = 2
 value = .2
 [State 0, VarSet]
 type = VarSet
-trigger1 = var(2) = 3 && var(58) = 0 ; SS4
+trigger1 = var(2) = 2 ; SS2
 fv = 2
 value = .3
 [State 0, VarSet]
 type = VarSet
-trigger1 = var(2) = 3 && var(58) = 1 && var(59) = 0 ; SS4 Limit Breaker
+trigger1 = var(2) = 3 && var(58) = 0 ; SS4
 fv = 2
 value = .45
+[State 0, VarSet]
+type = VarSet
+trigger1 = var(2) = 3 && var(58) = 1 && var(59) = 0 ; SS4 Limit Breaker
+fv = 2
+value = .55
 [State 0, VarSet]
 type = VarSet
 trigger1 = var(2) = 3 && var(59) = 1 ; SS5
