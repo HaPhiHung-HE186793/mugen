@@ -372,16 +372,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -514,16 +514,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -759,16 +759,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -936,16 +936,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -1054,16 +1054,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -1382,16 +1382,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -1533,16 +1533,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -1893,16 +1893,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -1939,16 +1939,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -2233,16 +2233,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -2491,16 +2491,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -2837,16 +2837,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -2888,16 +2888,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -3518,16 +3518,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -3691,16 +3691,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -4095,16 +4095,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -4445,16 +4445,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -4793,16 +4793,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -5246,16 +5246,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -5442,16 +5442,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -5599,16 +5599,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -5891,16 +5891,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -7492,16 +7492,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1
@@ -7613,16 +7613,16 @@ type = AttackMulSet
 trigger1 = NumHelper(9901) = 0
 trigger1 = NumHelper(9902) = 0
 trigger1 = NumHelper(9903) = 0
-value = 1
+value = 4
 
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9901) = 1
-value = 2
+value = 5
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9902) = 1
-value = 5
+value = 7
 [State -2, AttackMulSet]
 type = AttackMulSet
 trigger1 = NumHelper(9903) = 1

@@ -238,6 +238,27 @@ trigger1 = 1
 value = 3
 persistent = 10
 
+; Ki Liberation is a tactical stun, not a loop. Var(58) prevents Jiren from
+; selecting it again for six seconds after each use.
+[State Smart AI, Start Ki Liberation Cooldown]
+type = VarSet
+triggerall = AILevel > 0 && StateNo = 1000 && Time = 0
+trigger1 = 1
+var(58) = 360
+ignorehitpause = 1
+
+[State Smart AI, Tick Ki Liberation Cooldown]
+type = VarAdd
+trigger1 = Var(58) > 0
+var(58) = -1
+ignorehitpause = 1
+
+[State Smart AI, Reset Ki Liberation Cooldown]
+type = VarSet
+trigger1 = RoundState != 2
+var(58) = 0
+ignorehitpause = 1
+
 ; Adaptive threat level: 0 = observe, 1 = engaged, 2 = serious, 3 = full power.
 ; The level only rises during a round, so Jiren remembers what the opponent
 ; has demonstrated instead of becoming passive again when they spend meter.
@@ -314,15 +335,24 @@ triggerall = P2MoveType = A && P2BodyDist X < 75
 trigger1 = Random < (AILevel * 45) + (Var(57) * 50)
 value = 70
 
-; Punish recovery only after the opponent has committed to an action.
-[State Smart AI, Recovery Punish]
+; Convert the stun window into pressure instead of casting the stun again.
+[State Smart AI, Stun Combo Punish]
 type = ChangeState
 triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
-triggerall = StateType != A && Var(57) > 0 && Power >= 500
+triggerall = StateType != A && Var(57) > 0
 triggerall = P2BodyDist X < 65
 trigger1 = P2MoveType = H && Random < (AILevel * 65) + (Var(57) * 60)
 trigger2 = P2StateType = L && Random < (AILevel * 55) + (Var(57) * 50)
-value = 1000
+value = 200
+
+; If the stunned opponent was pushed away, calmly recover meter for a moment.
+[State Smart AI, Tactical Charge During Stun]
+type = ChangeState
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
+triggerall = StateType != A && Var(57) > 0 && Power < 2500
+triggerall = P2MoveType = H && P2BodyDist X >= 65
+trigger1 = Random < (AILevel * 55) + (Var(57) * 45)
+value = 500
 
 [State Smart AI, Ground Recovery]
 type = ChangeState
@@ -401,11 +431,13 @@ ignorehitpause = 1
 [State 0, Ki Liberation]
 type = ChangeState
 triggerall = power >= 500
+triggerall = Var(58) = 0
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
 triggerall = p2bodydist x = [-50,50]
-trigger1 = random < (ailevel * 100)/4
+triggerall = P2MoveType = A || EnemyNear,NumProj > 0 || Life < LifeMax * 0.4
+trigger1 = random < (ailevel * 55)/4
 value = 1000
 
 [State 0, Genkidama]
