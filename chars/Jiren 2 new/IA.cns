@@ -257,17 +257,19 @@ var(57) = 1
 [State Smart AI, Opponent Demands Serious Power]
 type = VarSet
 triggerall = AILevel > 0 && RoundState = 2 && Var(57) < 2
-trigger1 = EnemyNear,Power >= 2500
-trigger2 = EnemyNear,Life < EnemyNear,LifeMax * 0.7
-trigger3 = Life < LifeMax * 0.75
+trigger1 = (EnemyNear,Name = "Son Goku" || EnemyNear,Name = "Vegeta ALL FORMS [Kuro]") && EnemyNear,Var(2) >= 5
+trigger2 = EnemyNear,Power >= 3500
+trigger3 = EnemyNear,Life < EnemyNear,LifeMax * 0.6
+trigger4 = Life < LifeMax * 0.7
 var(57) = 2
 
 [State Smart AI, Opponent Demands Everything]
 type = VarSet
 triggerall = AILevel > 0 && RoundState = 2 && Var(57) < 3
-trigger1 = EnemyNear,Power >= 4000
-trigger2 = EnemyNear,Life < EnemyNear,LifeMax * 0.45
-trigger3 = Life < LifeMax * 0.5
+trigger1 = (EnemyNear,Name = "Son Goku" || EnemyNear,Name = "Vegeta ALL FORMS [Kuro]") && EnemyNear,Var(2) >= 6
+trigger2 = EnemyNear,Power >= 5000
+trigger3 = EnemyNear,Life < EnemyNear,LifeMax * 0.35
+trigger4 = Life < LifeMax * 0.45
 var(57) = 3
 
 ; Reserve the required meter and answer each proven threat level in sequence.
@@ -276,31 +278,31 @@ var(57) = 3
 [State Smart AI, Reveal First Level]
 type = ChangeState
 triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
-triggerall = StateType != A && Var(3) = 0 && Var(57) >= 1
+triggerall = StateType != A && Var(3) = 0 && Var(57) >= 2
 trigger1 = Power >= 3000
 value = 1600
 
 [State Smart AI, Reveal Serious Level]
 type = ChangeState
 triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
-triggerall = StateType != A && Var(3) = 1 && Var(57) >= 2
+triggerall = StateType != A && Var(3) = 1 && Var(57) >= 3
 trigger1 = Power >= 3000
 value = 1700
 
 [State Smart AI, Reveal Full Power]
 type = ChangeState
 triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
-triggerall = StateType != A && Var(3) = 2 && Var(57) >= 3
-trigger1 = Power >= 3000
+triggerall = StateType != A && Var(3) = 2
+trigger1 = Power >= 3000 && Life < LifeMax * 0.25
 value = 1800
 
 ; Calm defence: react to a real threat instead of attacking through it.
 [State Smart AI, Threat Guard]
 type = ChangeState
 triggerall = AILevel > 0 && RoundState = 2 && Alive && Ctrl
-triggerall = StateType != A && Var(57) > 0
+triggerall = StateType != A
 triggerall = (P2MoveType = A && P2BodyDist X < 180) || EnemyNear,NumProj > 0
-trigger1 = Random < (AILevel * 70) + (Var(57) * 60)
+trigger1 = Random < (AILevel * 85) + (Var(57) * 55)
 value = 130
 
 ; Create space when a close attack is read and the rear edge is available.
@@ -321,6 +323,22 @@ triggerall = P2BodyDist X < 65
 trigger1 = P2MoveType = H && Random < (AILevel * 65) + (Var(57) * 60)
 trigger2 = P2StateType = L && Random < (AILevel * 55) + (Var(57) * 50)
 value = 1000
+
+[State Smart AI, Ground Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > 0 && Pos Y >= -20
+trigger1 = Random < (AILevel * 110)
+value = 5200
+ignorehitpause = 1
+
+[State Smart AI, Air Recovery]
+type = ChangeState
+triggerall = AILevel > 0 && StateNo = 5050 && Alive && CanRecover
+triggerall = Vel Y > -1
+trigger1 = Random < (AILevel * 110)
+value = 5210
+ignorehitpause = 1
 
 [State 0, Forwards]
 Type = ChangeState
@@ -373,11 +391,9 @@ trigger1 = random < (ailevel * 100)/2
 value = ifelse(statetype = A,132,130)
 
 [State 0, Guard]
-type = assertspecial
+; Observation means measured defence, not refusing to block.
+type = Null
 trigger1 = ailevel > 0 && roundstate = 2 && var(57) = 0
-flag = nostandguard
-flag2 = nocrouchguard
-flag3 = noairguard
 ignorehitpause = 1
 
 
@@ -531,7 +547,7 @@ type = ChangeState
 triggerall = var(3) = 0
 triggerall = power >= 3000
 triggerall = statetype != A
-triggerall = life <= (lifemax*0.75) || var(57) >= 1
+triggerall = life <= (lifemax*0.7) || var(57) >= 2
 triggerall = ailevel > 0 && roundstate = 2
 trigger1 = ctrl
 value = 1600
@@ -541,7 +557,7 @@ type = ChangeState
 triggerall = var(3) < 2
 triggerall = power >= 3000
 triggerall = statetype != A
-triggerall = life <= (lifemax*0.5) || var(57) >= 2
+triggerall = life <= (lifemax*0.45) || var(57) >= 3
 triggerall = ailevel > 0 && roundstate = 2
 trigger1 = ctrl
 value = 1700
@@ -551,7 +567,7 @@ type = ChangeState
 triggerall = var(3) < 3
 triggerall = power >= 3000
 triggerall = statetype != A
-triggerall = life <= (lifemax*0.25) || var(57) >= 3
+triggerall = life <= (lifemax*0.25)
 triggerall = ailevel > 0 && roundstate = 2
 trigger1 = ctrl
 value = 1800
@@ -716,7 +732,7 @@ value = 0
 type = VarSet
 trigger1 = var(3) = 0
 fv = 3
-value = 0
+value = .15
 
 [State 0, VarSet]
 type = VarSet
