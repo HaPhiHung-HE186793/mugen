@@ -11,7 +11,7 @@ triggerall = Ctrl && StateType != A
 triggerall = EnemyNear,MoveType = H && EnemyNear,StateType != L
 triggerall = P2BodyDist x = [-45,45]
 triggerall = P2BodyDist y = [-45,45]
-trigger1 = Random < (AILevel * 115)
+trigger1 = Random < (AILevel * 75)
 value = 200 + Var(11)
 
 [State Smart AI, Anti Air]
@@ -21,7 +21,7 @@ triggerall = Ctrl && StateType != A
 triggerall = EnemyNear,StateType = A && EnemyNear,MoveType != H
 triggerall = P2BodyDist x = [20,90]
 triggerall = P2BodyDist y < -25
-trigger1 = Random < (AILevel * 100)
+trigger1 = Random < (AILevel * 70)
 value = 280 + Var(11)
 
 [State Smart AI, Anti Air Approach]
@@ -32,7 +32,7 @@ triggerall = EnemyNear,StateType = A && EnemyNear,MoveType != H
 triggerall = P2BodyDist x = [90,260]
 triggerall = P2BodyDist y < -35
 triggerall = Power >= 200
-trigger1 = Random < (AILevel * 80)
+trigger1 = Random < (AILevel * 55)
 value = 750
 
 [state 0]
@@ -1209,6 +1209,9 @@ IgnoreHitPause = 1
 
 [State 0, NotHitBy]
 type = NotHitBy
+; Keep only a short cinematic/startup guard. Previously these entire attack
+; ranges were untargetable, so Vegeta could deal damage without being interrupted.
+triggerall = Time <= 6
 trigger1 = Stateno = [1000,4000]
 trigger2 = Stateno = [25000,25700]
 trigger3 = Stateno = [27000,27700]
