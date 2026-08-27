@@ -661,6 +661,84 @@ trigger2 = AIlevel && (p2bodydist Y < 20) && var(32)=2 && statetype != A && rand
 
 [Statedef -2]
 
+; Broly learns repeated pressure. A new hit only counts once, and changing
+; the attacker's StateNo resets the repeated-move chain.
+[State Adaptive Armor, Reset Last Attack]
+type = VarSet
+trigger1 = RoundState != 2
+trigger2 = MoveType != H && Ctrl
+var(40) = -1
+ignorehitpause = 1
+
+[State Adaptive Armor, Reset Repeat Count]
+type = VarSet
+trigger1 = RoundState != 2
+trigger2 = MoveType != H && Ctrl
+var(41) = 0
+ignorehitpause = 1
+
+[State Adaptive Armor, Reset Processed Hit]
+type = VarSet
+trigger1 = RoundState != 2
+trigger2 = MoveType != H && Ctrl
+var(42) = 0
+ignorehitpause = 1
+
+[State Adaptive Armor, New Attack Starts Chain]
+type = VarSet
+triggerall = AILevel > 0 && RoundState = 2 && MoveType = H
+triggerall = GetHitVar(HitCount) > 0 && GetHitVar(HitCount) != Var(42)
+trigger1 = EnemyNear,StateNo != Var(40)
+var(41) = 1
+ignorehitpause = 1
+
+[State Adaptive Armor, Same Attack Continues Chain]
+type = VarAdd
+triggerall = AILevel > 0 && RoundState = 2 && MoveType = H
+triggerall = GetHitVar(HitCount) > 0 && GetHitVar(HitCount) != Var(42)
+trigger1 = EnemyNear,StateNo = Var(40)
+var(41) = 1
+ignorehitpause = 1
+
+[State Adaptive Armor, Remember Attack State]
+type = VarSet
+triggerall = AILevel > 0 && RoundState = 2 && MoveType = H
+triggerall = GetHitVar(HitCount) > 0 && GetHitVar(HitCount) != Var(42)
+trigger1 = 1
+var(40) = EnemyNear,StateNo
+ignorehitpause = 1
+
+[State Adaptive Armor, Remember Processed Hit]
+type = VarSet
+triggerall = AILevel > 0 && RoundState = 2 && MoveType = H
+triggerall = GetHitVar(HitCount) > 0 && GetHitVar(HitCount) != Var(42)
+trigger1 = 1
+var(42) = GetHitVar(HitCount)
+ignorehitpause = 1
+
+; From the fifth consecutive hit of one StateNo onward, that spam string can
+; no longer retarget Broly. A mixed string resets the learned protection.
+[State Adaptive Armor, Reject Repeated Attack]
+type = NotHitBy
+triggerall = AILevel > 0 && RoundState = 2 && Alive
+triggerall = Var(41) >= 5
+trigger1 = EnemyNear,StateNo = Var(40)
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 1
+ignorehitpause = 1
+
+; Slow battle growth: one step per ten seconds, capped after ninety seconds.
+[State Adaptive Growth, Reset Timer]
+type = VarSet
+trigger1 = RoundState != 2
+var(43) = 0
+
+[State Adaptive Growth, Survive And Grow]
+type = VarAdd
+triggerall = AILevel > 0 && RoundState = 2 && Alive && Var(43) < 9
+trigger1 = GameTime % 600 = 0
+var(43) = 1
+
 ; Smart AI: spend meter to escape a sustained ground combo.
 ; This deliberately uses Broly's existing defensive state (1600), which
 ; already costs 500 power, instead of granting free armor or invincibility.
@@ -706,8 +784,13 @@ value = .7
 
 [State 0, AttackMulSet]
 type = AttackMulSet
-trigger1 =Var(8) = 2
-value = 1.4
+trigger1 = Var(8) != 2
+value = 1.0 + (Var(43) / 3.0) * 0.05
+
+[State 0, AttackMulSet]
+type = AttackMulSet
+trigger1 = Var(8) = 2
+value = 1.4 + (Var(43) / 3.0) * 0.05
 
 ;---------------------------------------------------------------------------
 
