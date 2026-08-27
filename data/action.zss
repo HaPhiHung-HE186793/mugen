@@ -3,26 +3,18 @@
 #===============================================================================
 [StateDef -4]
 
-# A guarded native Projectile has already been countered successfully. Remove
-# the owner's remaining native projectiles so a malformed beam/disc cannot keep
-# draining guard life forever.
-ignoreHitPause if !isHelper && teamSide != 0 && roundState = 2 && projGuarded = 1 {
-	removeProj{}
-}
-
-# Projectile-like Helpers do not react to removeProj. Latch their first guarded
-# contact and give hit pause / guard sparks a short time to finish before the
-# attacking helper is destroyed. Non-attacking aura/controller helpers remain
-# untouched.
+# Latch the first guarded contact of a projectile-like Helper and give hit pause
+# / guard sparks a short time to finish before destroying it. Non-attacking
+# aura/controller helpers remain untouched.
 ignoreHitPause if isHelper && teamSide != 0 {
 	if roundState = 2 && moveType = A && moveGuarded
-		&& map(_calliso_guardedHelperTimer) = 0 {
-		map(_calliso_guardedHelperTimer) := 1
+		&& map(_calliso_guardTimer) = 0 {
+		map(_calliso_guardTimer) := 1;
 	}
-	if map(_calliso_guardedHelperTimer) > 0 {
-		mapAdd{map: "_calliso_guardedHelperTimer"; value: 1}
+	if map(_calliso_guardTimer) > 0 {
+		mapAdd{map: "_calliso_guardTimer"; value: 1}
 	}
-	if map(_calliso_guardedHelperTimer) >= 16 {
+	if map(_calliso_guardTimer) >= 16 {
 		destroySelf{}
 	}
 }
